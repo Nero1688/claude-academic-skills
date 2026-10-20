@@ -3,7 +3,7 @@
 #
 # 為什麼需要這支：
 #   CHANGELOG 自 v2.0.0 起要求「發布前通過五類資安掃描零命中」，但一直是臨時 grep，
-#   三台機器各掃各的、樣式不一致，且 LESSONS L-019 記錄過三次同型誤報。
+#   不同環境各掃各的、樣式不一致，且曾出現過三次同型誤報。
 #   v1（2026-09-20 上午）被資訊專家審查抓到兩個「看起來在掃、其實掃不到」的洞：
 #   第 5 類的 \xE2 在 grep -E 是字面 xE2（隱形字元全漏）、第 2 類一行只看第一個 URL 且可用
 #   userinfo／大寫 scheme／同形字繞過。v2 逐項修正並把繞過案例做成自測誘餌。
@@ -15,7 +15,7 @@
 #
 # 允許清單（誤報登記）：scripts/security_allow.txt，每行三欄以 **Tab** 分隔（內容欄可含 |）：
 #   <路徑 ERE> <Tab> <內容 ERE> <Tab> <誤報理由（必填）>
-#   ⚠ 沒寫理由的行無效——理由是給另一台機器的人覆核用的（L-019）。
+#   ⚠ 沒寫理由的行無效——理由是給另一台機器的人覆核用的。
 #
 # 網域清單分兩份（審查 H2：文件連結與程式外連的風險不同，不能共用一張表）：
 #   scripts/egress_allowlist.txt    → 程式碼檔（.py .js .sh .ps1 .html .ipynb .r .R）真的會連的目的地
@@ -47,14 +47,14 @@ EXCL=(--exclude-dir=.git --exclude-dir=dist --exclude-dir=__pycache__ --exclude-
       --exclude="egress_allowlist.txt" --exclude="doc_links_allowlist.txt"
       --exclude="*.skill" --exclude="*.pdf" --exclude="*.png" --exclude="*.gif" --exclude="*.jpg")
 
-# ── 樣式（單引號；ERE 除第 5 類用 PCRE）。反斜線在雙引號會被 shell 吃掉 → L-019 ──
+# ── 樣式（單引號；ERE 除第 5 類用 PCRE）。反斜線在雙引號會被 shell 吃掉 ──
 # 1 危險執行（審查 H2 補：os.popen、shell = True 任意空白、from subprocess import）
 P_EXEC='(\beval\(|\bexec\(|os\.system\(|os\.popen\(|\bshell\s*=\s*True\b|from subprocess import|\brm -rf\b|curl[^|]*\|\s*(ba)?sh\b|wget[^|]*\|\s*(ba)?sh\b|pickle\.loads?\(|Invoke-Expression|\biex\b|__import__\(|marshal\.loads?\()'
 # 2 網路外連：URL 另行逐一抽取（見 scan_urls）；這裡只抓原始 socket
 P_SOCK='(\bsocket\.(socket|create_connection)\(|\bftp://)'
 # 3 混淆
 P_OBF='(base64\.b64decode\(|\\x[0-9a-fA-F]{2}\\x[0-9a-fA-F]{2}|(chr\([0-9]+\)\s*\+\s*){3,}|codecs\.decode\([^)]*rot.?13|bytes\.fromhex\(|zlib\.decompress\(b)'
-# 4 憑證：只抓「像金鑰的值」，不抓 token 這個字（L-019）
+# 4 憑證：只抓「像金鑰的值」，不抓 token 這個字
 P_CRED='(sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|secret|passwd|password)\s*[:=]\s*["'"'"'][A-Za-z0-9/+=_-]{16,}["'"'"'])'
 # 5 提示注入（PCRE、不分大小寫、C locale 讓 \x 位元組逸出生效）：
 #   指令字樣（含 the/all/any 變體）＋ 零寬 U+200B–D、BOM U+FEFF、RLO U+202E、詞連接 U+2060
@@ -142,7 +142,7 @@ run_scan() { # $1=root rest=paths → 印報告；全域 CAT_OPEN[c]
   echo ""; echo "[5/5] ${CAT_NAME[5]}"; scan_pattern "$root" "-Pi" "$P_INJ" "$@"; n=$?; CAT_OPEN[5]=$n; total=$((total+n))
   echo ""; echo "=== 總計待確認：$total ==="
   if [ "$total" -gt 0 ]; then
-    echo "⚠ 每一筆都要開檔確認再判定（L-019）。誤報→把「路徑<Tab>內容<Tab>理由」寫進 $ALLOW；真問題→修檔。"
+    echo "⚠ 每一筆都要開檔確認再判定。誤報→把「路徑<Tab>內容<Tab>理由」寫進 $ALLOW；真問題→修檔。"
   fi
   return $(( total > 0 ? 1 : 0 ))
 }

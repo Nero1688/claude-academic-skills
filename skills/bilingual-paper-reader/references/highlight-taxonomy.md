@@ -45,11 +45,11 @@
 ```json
 {
   "i": 3,
-  "orig": "We argue that family owners weigh non-financial utilities differently.",
-  "trans": "本文主張家族股東對非財務效用的權衡方式有所不同。",
+  "orig": "We argue that employees benefit from autonomy only up to a point.",
+  "trans": "本文主張員工只在一定程度內受益於自主性。",
   "marks": [
-    {"side": "orig",  "s": 0,  "e": 68, "cat": "core"},
-    {"side": "trans", "s": 0,  "e": 24, "cat": "core"}
+    {"side": "orig",  "s": 0,  "e": 65, "cat": "core"},
+    {"side": "trans", "s": 0,  "e": 20, "cat": "core"}
   ]
 }
 ```

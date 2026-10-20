@@ -47,7 +47,7 @@ jobs:
       - name: 資安掃描（skills/scripts/tools）
         run: bash scripts/security_scan.sh
 
-      # M6 新增：語法編譯檢查——L-029 那種 SyntaxWarning 過去只有本機看得到，CI 沒攔過。
+      # M6 新增：語法編譯檢查——SyntaxWarning 這類警告過去只有本機看得到，CI 沒攔過。
       - name: Python 語法編譯檢查
         run: python -m compileall -q skills
 

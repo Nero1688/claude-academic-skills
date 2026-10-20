@@ -2,7 +2,7 @@
 
 **🌐 Language / 語言：[繁體中文](#繁體中文) · [English](#english)**
 
-**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.16.0 · 2026-10-09（20 支技能升級：畫圖更不易出錯、沒接外部工具也能用、事件研究步驟說明）
+**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.16.1 · 2026-10-20（部分技能的示範情境與說明文字改用較通用的說法）
 
 <p align="left">
   <img alt="skills" src="https://img.shields.io/badge/skills-38-blue">
@@ -43,6 +43,13 @@
 如果這裡有哪支技能幫你擋掉一個幻覺引用、省下一下午的洗資料、或讓 reviewer 2 沒那麼可怕——按顆 ⭐ 就是學術版的「被引用」：下一個需要的研究者靠它找到這裡。不用送審、不用 revise & resubmit。**就當它是開源研究工具版的「按讚、訂閱、開小鈴鐺」。** 🔔
 
 > ⚠️ 本專案與 Anthropic **無官方關聯**。部分技能需搭配外部工具或**付費資料庫（如 TEJ）**才能發揮完整功能。
+
+### 🆕 最新更新（v0.16.1 · 2026-10）
+
+這版沒有新增技能（一樣 38 支），是小幅修訂：
+
+- `management-figure`、`research-framework-figure`、`literature-matrix-builder`、`q1-journal-reviewer`、`bilingual-paper-reader`、`thesis-consistency-audit`、`phd-researcher`、`r-spss-syntax-architect`、`academic-deck-animator`、`tej-variable-mapper`、`response-letter-craftsman`、`qual-exam-coach`：示範情境改用較通用的題目。
+- 另有 8 支技能的少數說明文字，以及打包與檢查腳本裡的註解，改成更通用的說法，做法與內容不變。
 
 ### 🆕 最新更新（v0.16.0 · 2026-10）
 
@@ -173,6 +180,13 @@ A bundle of **Claude Skills** covering the full research workflow. Once installe
 If a skill here caught a hallucinated citation, saved you an afternoon of data-wrangling, or made Reviewer 2 a little less terrifying — a ⭐ is the academic equivalent of a citation: it's how the next researcher finds this. No peer review, no revise-and-resubmit required. **Think of it as the "like, subscribe, and hit the bell" of open-source research tools.** 🔔
 
 > ⚠️ **Not affiliated with Anthropic.** Some skills require external tools or a **paid database (e.g., TEJ)** for full functionality.
+
+### 🆕 What's new (v0.16.1 · 2026-10)
+
+No new skills (still 38) — a small revision:
+
+- `management-figure`, `research-framework-figure`, `literature-matrix-builder`, `q1-journal-reviewer`, `bilingual-paper-reader`, `thesis-consistency-audit`, `phd-researcher`, `r-spss-syntax-architect`, `academic-deck-animator`, `tej-variable-mapper`, `response-letter-craftsman`, `qual-exam-coach`: the worked examples now use more general-purpose topics.
+- Eight other skills had a few lines of explanatory text, and the packaging and checking scripts a few comments, reworded to be more general; methods and content are unchanged.
 
 ### 🆕 What's new (v0.16.0 · 2026-10)
 

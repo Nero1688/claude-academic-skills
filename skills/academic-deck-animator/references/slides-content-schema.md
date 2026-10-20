@@ -98,7 +98,7 @@
     {
       "id": "node_01",
       "type": "shape_box",
-      "text": "自變數:家族控制",
+      "text": "自變數:工作自主性",
       "position": { "x": 1.0, "y": 1.5, "w": 3.5, "h": 1.0 },
       "style": { "fill": "#38BDF8", "font_size": 18, "color": "#FFFFFF" },
       "animation": { "entry_order": 1, "effect": "fade-in", "duration_ms": 500, "delay_ms": 0 }

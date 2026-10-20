@@ -80,7 +80,7 @@ p3 修改前(`architecture_chart` 版型,節點偏右):
   "layout": "architecture_chart",
   "content": {
     "elements": [
-      { "id": "node_01", "type": "shape_box", "text": "自變數:家族控制",
+      { "id": "node_01", "type": "shape_box", "text": "自變數:工作自主性",
         "position": { "x": 5.0, "y": 1.5, "w": 3.5, "h": 1.0 } }
     ]
   }
@@ -90,7 +90,7 @@ p3 修改前(`architecture_chart` 版型,節點偏右):
 p3 修改後(x 從 5.0 改為 2.0,往左移 3 吋):
 
 ```json
-      { "id": "node_01", "type": "shape_box", "text": "自變數:家族控制",
+      { "id": "node_01", "type": "shape_box", "text": "自變數:工作自主性",
         "position": { "x": 2.0, "y": 1.5, "w": 3.5, "h": 1.0 } }
 ```
 

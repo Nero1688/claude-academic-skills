@@ -464,7 +464,7 @@ def write_xlsx(records: list[dict], out: Path, source_name: str) -> int:
 # ──────────────────────────────────────────────────────────────────────────
 DEMO_LETTER = """\
 Manuscript ID: JPS-0000-DEMO
-Title: Family Control, Mandatory Disclosure, and Firm Value (synthetic test letter)
+Title: Mandatory Major-Customer Disclosure, Bargaining Power, and Operating Performance (synthetic test letter)
 
 Dear Authors,
 
@@ -494,7 +494,7 @@ Major comments
 Minor comments
 
 4. Table 3 reports coefficients to five decimal places; three would suffice. Variable names
-   such as "FAMD" and "TQ" should be spelled out.
+   such as "MCDISC" and "OROA" should be spelled out.
 5. Several recent papers on staggered adoption are not cited; the literature review would
    benefit from engaging with them.
 
@@ -515,11 +515,11 @@ history of the regulation with the theoretical argument. Separating the two woul
 
 審查人三
 
-一、作者宣稱家族控制透過「聲譽機制」影響揭露品質，但全文沒有任何直接檢驗機制的分析。
-    建議至少以異質性分析（高／低控制權偏離）或中介分析佐證，否則機制只是故事。
+一、作者宣稱揭露主要客戶名稱透過「議價能力」影響營運績效，但全文沒有任何直接檢驗機制的分析。
+    建議至少以異質性分析（高／低客戶集中度）或中介分析佐證，否則機制只是故事。
 二、樣本期間涵蓋會計準則轉換年度，請說明如何處理該年度的資料斷點，或提供剔除該年度
     的穩健性結果。
-三、摘要第一句從「台灣家族企業比例高」起手，讀來像情境研究；建議改以理論張力開場。
+三、摘要第一句從「台灣代工供應商比例高」起手，讀來像情境研究；建議改以理論張力開場。
 """
 
 

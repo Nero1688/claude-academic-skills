@@ -4,6 +4,16 @@
 
 ---
 
+## v0.16.1 — 2026-10-20
+
+**這版沒有新增技能（一樣 38 支），是小幅修訂。**
+
+- 示範情境改用較通用的題目：`management-figure`、`research-framework-figure`、`literature-matrix-builder`、`q1-journal-reviewer`、`bilingual-paper-reader`、`thesis-consistency-audit`、`phd-researcher`、`r-spss-syntax-architect`、`academic-deck-animator`、`tej-variable-mapper`、`response-letter-craftsman`、`qual-exam-coach`（連範例論文資料一起換）。
+- 另有 8 支技能的少數說明文字改成更通用的說法，做法與內容不變：`academic-poster`、`academic-pptx`、`public-disclosure-scout`、`q1-journal-polisher`、`reproducibility-architect`、`research-orchestrator`、`survey-research-architect`、`tej-data-wrangler`。
+- 打包與資安掃描腳本、CI 設定裡的註解也改成更通用的說法，功能不變。
+
+---
+
 ## v0.16.0 — 2026-10-09
 
 **這版沒有新增技能（一樣 38 支），而是把其中 20 支練得更扎實，另外多了 11 份參考資料。**

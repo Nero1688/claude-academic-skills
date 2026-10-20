@@ -11,7 +11,7 @@ framework_figure.py — 研究架構圖（概念模型圖）產生器
    PPTX 匯出才需要 python-pptx（可選）。
 2. **中英混排字型**：font-family 一律寫成 "Times New Roman, DFKai-SB, serif"——
    西文字型排在前面，中文字缺字時自動 fallback 到標楷體。這正是
-   CLAUDE.md 要求的「中文＝標楷體、英數＝Times New Roman」在 SVG 的正確作法。
+   本技能要求的「中文＝標楷體、英數＝Times New Roman」在 SVG 的正確作法。
    ⚠️ 若檢視端沒有標楷體，中文會 fallback 成其他字型；產出後請自行確認，
       不要假裝已套上標楷體（同 management-figure 的誠實紀律）。
 3. **可再編輯**：SVG 可用 Illustrator/Inkscape 開啟編修；PPTX 為原生圖形，

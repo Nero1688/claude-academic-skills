@@ -1,62 +1,62 @@
 {
-  "id": "55cc55f8fd481ffa",
-  "title": "Family Ownership and ESG Performance: A Socioemotional Wealth Perspective",
+  "id": "058448132742470a",
+  "title": "Job Autonomy and Employee Creativity: An Inverted U-Shaped Relationship",
   "source_file": "test_paper.pdf",
   "created": "2026-07-26",
   "glossary": {
-    "socioemotional wealth (SEW)": "社會情感財富",
+    "self-determination theory": "自我決定理論",
     "inverted U-shaped": "倒 U 型",
-    "firm-year observations": "公司—年觀察值",
+    "nested": "巢套",
     "turning point": "轉折點"
   },
   "paragraphs": [
     {
       "i": 0,
-      "orig": "Family firms constitute the dominant organizational form worldwide, yet their approach to corporate social responsibility remains theoretically contested. We draw on the socioemotional wealth (SEW) perspective to argue that family owners weigh non-financial utilities differently from non-family owners.",
-      "trans": "家族企業是全球最主要的組織形式，然而其從事企業社會責任的取向在理論上仍有爭議。本文採用社會情感財富（socioemotional wealth, SEW）觀點，主張家族股東對非財務效用的權衡方式與非家族股東不同。",
+      "orig": "Employee creativity is widely seen as a source of organizational renewal, yet the role of job autonomy remains theoretically contested. We draw on self-determination theory to argue that employees benefit from autonomy only up to a point, beyond which unstructured freedom becomes a burden.",
+      "trans": "員工創造力普遍被視為組織更新的來源，然而工作自主性所扮演的角色在理論上仍有爭議。本文採用自我決定理論（self-determination theory）觀點，主張員工只在一定程度內受益於自主性，超過該程度後，缺乏結構的自由反而成為負擔。",
       "marks": [
         {
           "side": "orig",
-          "s": 0,
-          "e": 73,
+          "s": 187,
+          "e": 237,
           "cat": "core"
         },
         {
           "side": "trans",
-          "s": 92,
-          "e": 128,
-          "cat": "method"
+          "s": 98,
+          "e": 118,
+          "cat": "quote"
         }
       ]
     },
     {
       "i": 1,
-      "orig": "Using a panel of 1,842 firm-year observations from Taiwanese listed companies over 2012-2021, we find an inverted U-shaped relationship between family ownership and ESG performance, with a turning point at 38.2 percent.",
-      "trans": "本研究以 2012 至 2021 年間臺灣上市公司 1,842 筆公司—年觀察值構成的追蹤資料進行分析，發現家族持股與 ESG 表現呈倒 U 型關係，轉折點落在 38.2%。",
+      "orig": "Using survey data from 538 employees nested in 74 teams across eleven firms, we find an inverted U-shaped relationship between job autonomy and creativity (β₁ = 0.62, β₂ = -0.081, p < .01), with a turning point at 3.83 on a seven-point scale.",
+      "trans": "本研究使用 11 家公司、74 個團隊共 538 位員工的問卷資料，發現工作自主性與創造力呈倒 U 型關係（β₁ = 0.62, β₂ = -0.081, p < .01），轉折點落在七點量表的 3.83。",
       "marks": [
         {
           "side": "orig",
-          "s": 0,
-          "e": 95,
+          "s": 6,
+          "e": 75,
           "cat": "method"
         },
         {
           "side": "trans",
-          "s": 48,
-          "e": 90,
+          "s": 36,
+          "e": 102,
           "cat": "novel"
         }
       ]
     },
     {
       "i": 2,
-      "orig": "Our study is limited to a single institutional context, and we cannot fully rule out that unobserved family-specific governance practices drive the observed curvilinearity.",
-      "trans": "本研究僅涵蓋單一制度情境，且無法完全排除未觀察到的家族特有治理實務才是造成上述曲線關係的真正原因。",
+      "orig": "Our study relies on self-reported measures from a single time point, and we cannot fully rule out that unmeasured team climate drives the observed curvilinearity.",
+      "trans": "本研究依賴單一時點的自陳式測量，且無法完全排除未測量的團隊氣氛才是造成上述曲線關係的真正原因。",
       "marks": [
         {
           "side": "orig",
-          "s": 0,
-          "e": 48,
+          "s": 10,
+          "e": 67,
           "cat": "limit"
         }
       ]

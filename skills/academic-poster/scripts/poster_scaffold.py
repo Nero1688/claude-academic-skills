@@ -10,7 +10,7 @@
 自行推算的具體區塊座標(該文件僅有 ASCII 示意圖,未給精確百分比),詳見
 skills/academic-poster/ATTRIBUTION.md 與 SKILL.md 的引用說明。
 
-字型紀律(踩坑提醒,對應 harness LESSONS L-014 的同類坑):
+字型紀律(踩坑提醒):
     python-pptx 的 run.font.name 只會寫入 OOXML 的 <a:latin typeface="..."/>,
     不會同時寫入東亞字型 <a:ea typeface="..."/>。同一個 run 只要含有中文字元,
     就必須額外直接操作 run 的 rPr XML 補上 <a:ea typeface="標楷體"/>,否則中文

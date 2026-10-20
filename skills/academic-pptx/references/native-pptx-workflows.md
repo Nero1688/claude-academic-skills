@@ -198,8 +198,7 @@ rather than a clear error.
    `lxml.etree.fromstring`), save, and visually verify the result — do not
    assume structural correctness just because no exception was raised.
 
-This mirrors this skill family's L-014 lesson (documented in
-the maintainer's private LESSONS log): that lesson was about a
+This mirrors a lesson from this skill family: it was about a
 pptxgenjs bilingual-font mis-mix caused by guessing at output XML structure
 instead of dissecting a real rendered file first. The specific bug was in
 `.pptx` run-property XML for CJK/Latin font pairing, but the underlying

@@ -72,7 +72,7 @@ def _self_check_ftestpowerf2(smp) -> None:
     power=.80 → n≈76.7)驗證 FTestPowerF2 這次呼叫仍給出預期方向與量級的結果。
     statsmodels 官方文件自承 FTestPower 的 df_num/df_denom 語意「顛倒」，且未排除
     未來版本會把語意改正——若那天真的發生，FTestPowerF2 的參數命名若也跟著調整，
-    本檢查會先炸掉，而不是讓改錯的 n 靜默流進論文(硬規則6:數字零容忍)。
+    本檢查會先炸掉，而不是讓改錯的 n 靜默流進論文(數字零容忍)。
     """
     ft = smp.FTestPowerF2()
     df_denom = ft.solve_power(effect_size=0.15, df_num=3, alpha=0.05, power=0.80)

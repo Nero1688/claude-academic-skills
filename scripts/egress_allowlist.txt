@@ -45,7 +45,7 @@ archive.org    # Wayback：CDX 實測通（2026-09-20）；SPN 對匿名請求 4
 # ── 模型供應商（screen_cascade stage2-submit，金鑰只讀環境變數）──
 anthropic.com
 
-# ── 產生 SVG／OOXML 的腳本會寫出的標準命名空間（不是外連，L-019）──
+# ── 產生 SVG／OOXML 的腳本會寫出的標準命名空間（不是外連）──
 w3.org
 openxmlformats.org
 purl.org

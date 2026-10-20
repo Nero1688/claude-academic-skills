@@ -102,7 +102,7 @@
 ## 六、字型紀律（與既有慣例一致，不重新發明）
 
 10. 中文＝標楷體（`DFKai-SB`／`BiauKai`），英數＝Times New Roman，這是
-    CLAUDE.md 的硬規則，SVG 端寫成 `font-family="Times New Roman, DFKai-SB,
+    本技能的硬規則，SVG 端寫成 `font-family="Times New Roman, DFKai-SB,
     BiauKai, serif"`（西文排前面），PPTX 端西文走 `run.font.name`、中文走
     `a:ea` 東亞字型設定（見 `framework_figure.py` 的 `set_font()`）。
 11. **字型缺漏要誠實告知，不假裝已套用。** 若檢視端沒有標楷體，中文會

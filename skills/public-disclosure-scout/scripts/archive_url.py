@@ -97,7 +97,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Windows 主控台預設 cp950，中文/符號輸出遇到編碼不到的字元會整支崩掉。
-# 查核結果比主控台美觀重要，這裡讓輸出失敗時降級顯示而不是讓程式中止（同 L-029）。
+# 查核結果比主控台美觀重要，這裡讓輸出失敗時降級顯示而不是讓程式中止。
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8", errors="replace")

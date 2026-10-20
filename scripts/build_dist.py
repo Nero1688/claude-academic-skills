@@ -33,7 +33,7 @@ def files_of(skill):
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for fn in sorted(filenames):
-            # *.bak-*：維護者編輯既有檔前的本機備份（CLAUDE.md 規則1），只該留在
+            # *.bak-*：編輯既有檔前的本機備份，只該留在
             # 工作目錄，不該被打進要發布的 zip。
             if fn in SKIP_NAMES or fn.endswith(".pyc") or ".bak-" in fn:
                 continue
