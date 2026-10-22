@@ -6,8 +6,8 @@
 |---|---|---|---|
 | research-orchestrator | 作者原創（根 LICENSE） | 本專案作者 | 已去機構識別；2026-10-08 概念借鑑：anthropics/knowledge-work-plugins（Apache-2.0）工具類別佔位與無連接器退路 |
 | literature-matrix-builder | 作者原創 | 本專案作者 | 使用 CrossRef REST API（免金鑰公開服務）；摘要著作權屬各出版社，技能內已載明僅供個人研究閱讀、勿公開重製；撤稿查核亦走 CrossRef（filter=update-type:retraction），已用陽性／陰性對照實測；2026-09-20：判斷串接（judgment cascade）概念受 TypeSafe AI 的 Jev／System One 公開發表啟發；未使用其 API、未借程式碼；`screen_cascade.py` 預設不出站；2026-10-08 概念借鑑：anthropics/knowledge-work-plugins（Apache-2.0）連接器退路 |
-| bilingual-paper-reader | 作者原創 | 本專案作者 | 零第三方相依；高亮持久化以瀏覽器原生 Selection/Range API 自行實作，未內嵌任何 JS 函式庫 |
-| phd-researcher | **混合**：階段 1–3 原創；階段 4 模組 **CC BY-NC 4.0** | 階段 4：Cheng-I Wu (Imbad0202) / `academic-research-skills` | 🔒 非商業；保留資料夾內 `ATTRIBUTION.md`；原技能名已更名去識別；2026-10-08 概念借鑑：morluto/rea（MIT）方法逆向證據帳（觀察／推論／未知） |
+| bilingual-paper-reader | 作者原創 | 本專案作者 | 零第三方相依；高亮持久化以瀏覽器原生 Selection/Range API 自行實作，未內嵌任何 JS 函式庫；2026-10-22 概念借鑑：aaaddress1/vibe-reading（MIT）圖說辨識樣式與逐頁處理的構想，程式自撰、未複製其程式碼 |
+| phd-researcher | **混合**：階段 1–3 原創；階段 4 模組 **CC BY-NC 4.0** | 階段 4：Cheng-I Wu (Imbad0202) / `academic-research-skills` | 🔒 非商業；保留資料夾內 `ATTRIBUTION.md`；原技能名已更名去識別；2026-10-08 概念借鑑：morluto/rea（MIT）方法逆向證據帳（觀察／推論／未知）；2026-10-22 概念借鑑：WenyuChiou/ai-research-skills（MIT）三關卷宗概念，第四關自行增設，未複製其文字或程式 |
 | tej-data-scout | 作者原創（方法論） | 本專案作者 | 已移除 catalog 的 TEJ Pro 訂閱介面完整導航樹與其來源標示；改為導覽方向＋官方公開連結；加入資料庫中立與方法建議 |
 | tej-variable-mapper | 作者原創 | 本專案作者 | — |
 | tej-data-wrangler | 作者原創 | 本專案作者 | — |
@@ -23,7 +23,7 @@
 | management-figure | **MIT** | Yuan Yizhe (Yuan1z0825) / `nature-skills` | 保留資料夾內 `ATTRIBUTION.md` 與 MIT 聲明；2026-09-20 追加：diagram-design（MIT）視覺紀律、frontend-design（Apache-2.0）概念；`event_study_plot()` 自撰；2026-10-08 追加：diagram-design（cathrynlavery，MIT）逐圖種誠實紅線；第二線索與對比修正為自撰 |
 | academic-slides | **MIT** | Zara Zhang (© 2025) | 保留資料夾內原 `LICENSE`；**勿更換版權人姓名** |
 | academic-pptx | **MIT** | 原技能作者（README 標示 MIT） | 保留 SKILL 與 MIT 聲明；**為授權審慎已移除原附的 PDF**（不影響功能）；2026-09-20 概念借鑑（無程式碼）：bobyu89/codex-ppt-style-expanded「SlideWeave」（MIT，風格目錄與引導選風格流程）、hugohe3/ppt-master（MIT，範本萃取／原生編輯／原生圖表／OMML 四項工作流概念）、anthropics/skills frontend-design（Apache-2.0，先定調再產出）；見資料夾 `ATTRIBUTION.md` |
-| thesis-consistency-audit | **CC BY-NC-SA 4.0** | 框架理念改作自 qqfly1to19 / `awesome_proofreading_auto` | 🔒 非商業 + 相同方式分享（ShareAlike，整支維持 CC BY-NC-SA）；2026-09-20 追加：jamditis/claude-skills-journalism（MIT）「引用網頁須留存檔連結」概念；2026-10-08 概念借鑑：anthropics/knowledge-work-plugins（Apache-2.0）掃描覆蓋回報；`audit_docx.py` 自撰 |
+| thesis-consistency-audit | **CC BY-NC-SA 4.0** | 框架理念改作自 qqfly1to19 / `awesome_proofreading_auto` | 🔒 非商業 + 相同方式分享（ShareAlike，整支維持 CC BY-NC-SA）；2026-09-20 追加：jamditis/claude-skills-journalism（MIT）「引用網頁須留存檔連結」概念；2026-10-08 概念借鑑：anthropics/knowledge-work-plugins（Apache-2.0）掃描覆蓋回報；2026-10-22 概念借鑑：WenyuChiou/ai-research-skills（MIT）主張帳本概念，未複製其文字或程式；`audit_docx.py` 自撰 |
 | └ anonymize_office.py | 作者原創 | 本專案作者 | 雙盲投稿的 Office 檔案身分資訊稽核與清除；純標準庫 zipfile/re，無第三方相依 |
 | academic-deck-animator | 作者原創（根 LICENSE） | 本專案作者 | 融合式原創，程式全自撰；概念來源見資料夾內 `ATTRIBUTION.md`（lewislulu/html-ppt-skill MIT、hugohe3/ppt-master 等，僅借鑑方法概念，未搬程式碼）；2026-09-20 追加：1weiho/open-slide（MIT）「留言→批次套用」修改迴圈概念，未借 React 程式碼 |
 | academic-poster | 作者原創（根 LICENSE） | 本專案作者 | 2026-09-20 概念借鑑：SlideWeave（MIT）風格目錄、frontend-design（Apache-2.0）先定調；Better Poster 理念（Mike Morrison）；程式 `poster_scaffold.py` 自撰；2026-10-08 概念借鑑：diagram-design（cathrynlavery，MIT）海報圖依欄寬實寸重出 |

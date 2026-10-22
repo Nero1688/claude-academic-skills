@@ -17,14 +17,14 @@
 | 欄位 | 型別 | 必填 | 說明 |
 |---|---|---|---|
 | `template` | string | 否（預設 `mediation`） | 版式，見下節 |
-| `title` | string | 否 | 圖標題，畫在最上方；期刊圖通常不放（標題寫在圖說 caption），預設不填 |
+| `title` | string | 否 | 圖標題，畫在最上方（SVG 與 PPTX 都會畫）；期刊圖通常不放（標題寫在圖說 caption），預設不填 |
 | `x` | object | **是** | 自變數框 |
 | `y` | object | **是** | 應變數框 |
 | `m` | object | 否 | 中介／作用機制變數框 |
 | `mediators` | array | 否 | 序列中介用，依序列出多個中介框 |
 | `moderator` | object | 否 | 調節變數框（箭頭會指向路徑中點） |
 | `hypotheses` | object | 否 | 假說標籤，如 `{"h1":"H1","h2":"H2","h3":"H3"}` |
-| `controls` | array | 否 | 控制變數框，可 1–2 組 |
+| `controls` | array | 否 | 控制變數框，**只有 `mediation_dual_controls` 會畫**，可 1–2 組；給 3 組以上，或 `mediation`／`moderation`／`moderated_mediation`／`serial_mediation` 填了 `controls`，程式都會中止並以 exit 3 結束（不靜默丟掉）；`sample_flow` 不讀此欄位 |
 | `style` | object | 否 | 版面微調，見末節 |
 
 ### 框物件（`x` / `y` / `m` / `moderator` / `controls[]`）
@@ -47,7 +47,8 @@
 
 ### `mediation_dual_controls`（台灣商管論文最常見）
 中介模型＋**每個依變數各一組控制變數**。版面：M 在上方置中，X 在左、Y 在右，
-兩個控制變數框在下方左右分置，各以虛線彎箭頭接入其對應的依變數。
+兩個控制變數框在下方左右分置，各以虛線彎箭頭接入其對應的依變數。下排只有左右兩個
+位置，`controls` 至多 2 組；給 3 組以上程式會中止並以 exit 3 結束，請合併成至多 2 組。
 
 適用時機：你的論文有兩條迴歸式（一條以 M 為依變數、一條以 Y 為依變數），
 兩條式子的控制變數不完全相同。
@@ -69,7 +70,7 @@
 路徑對應：H1 = X→M（左下往右上）、H2 = X→Y（水平主路徑）、H3 = M→Y（右上往右下）。
 
 ### `mediation`
-簡單中介。X 左、M 上中、Y 右，三條實線路徑。控制變數可用單一 `controls` 或省略。
+簡單中介。X 左、M 上中、Y 右，三條實線路徑。**本版式不畫控制變數框**：規格含 `controls` 時程式會中止並以非 0 結束（不靜默丟掉）；要控制變數框請改用 `mediation_dual_controls`，或移除 `controls`。
 
 ### `moderation`
 調節模型。W 框置於下方，箭頭指向 X→Y 路徑的**中點**（不是指向 Y）——

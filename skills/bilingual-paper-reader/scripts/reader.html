@@ -14,6 +14,9 @@
   以「段落索引 + 字元位移」序列化。因為段落 DOM 由本程式自己產生、結構受控，
   不需要 Rangy 這類處理任意 DOM 的函式庫。無任何第三方相依，離線可用。
 
+  頁碼：每段的 page 欄（段落起始頁，PDF 頁序）是選填；有就在段落標題旁顯示 p.N、
+  匯出筆記也會帶上，沒有（舊版 JSON）或為 null 就不顯示，其他功能不受影響。
+
   ⚠️ 標記存在 localStorage：清除瀏覽器資料會一併清掉。
      重要標記請用「匯出筆記」存成 Markdown 檔備份。
 -->
@@ -51,6 +54,7 @@
   .col.trans{color:var(--fg)}
   .col.trans:empty::before{content:"（尚未翻譯）";color:var(--muted);font-style:italic}
   .pnum{grid-column:1/-1;font-size:11px;color:var(--muted);font-family:monospace}
+  .pnum .pg{margin-left:8px;padding:0 5px;border:1px solid var(--line);border-radius:3px;color:var(--accent)}
   mark{padding:1px 0;border-radius:2px}
   mark[data-cat=core]{background:var(--c-core)}
   mark[data-cat=novel]{background:var(--c-novel)}
@@ -157,6 +161,14 @@ function readFile(f){
 /* ── 渲染 ───────────────────────────────────────────── */
 function esc(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
 
+// 段落起始頁（PDF 頁序）。只接受正整數；舊版 JSON 沒有 page 欄、或 page 為 null，一律回傳 null（不顯示頁碼）。
+function pageOf(p){
+  const v = p ? p.page : null;
+  if(typeof v !== "number" && typeof v !== "string") return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
 // 依標記把純文字切成 <mark> 片段（標記重疊時後者優先，避免巢狀出錯）
 function paint(text, ms){
   if(!ms.length) return esc(text);
@@ -191,8 +203,10 @@ function render(){
     d.className = "para";
     const mo = marks.filter(x=>x.i===p.i && x.side==="orig");
     const mt = marks.filter(x=>x.i===p.i && x.side==="trans");
+    const pg = pageOf(p);
+    const pgTag = pg ? `<span class="pg">p.${pg}</span>` : "";
     d.innerHTML =
-      `<div class="pnum">¶${p.i}</div>` +
+      `<div class="pnum">¶${p.i}${pgTag}</div>` +
       `<div class="col orig" data-i="${p.i}" data-side="orig">${paint(p.orig||"", mo)}</div>` +
       `<div class="col trans" data-i="${p.i}" data-side="trans">${paint(p.trans||"", mt)}</div>`;
     m.appendChild(d);
@@ -259,7 +273,9 @@ function exportMd(){
 
   let md = `# 閱讀筆記：${doc.title}\n\n`;
   md += `- 來源檔：${doc.source_file||"—"}\n- 論文 id：${doc.id}\n`;
-  md += `- 匯出日期：${new Date().toISOString().slice(0,10)}\n- 標記數：${marks.length}\n\n`;
+  md += `- 匯出日期：${new Date().toISOString().slice(0,10)}\n- 標記數：${marks.length}\n`;
+  if(doc.paragraphs.some(p=>pageOf(p))) md += `- 頁碼：p.N 為該段起始頁（PDF 頁序，不等於紙本印刷頁碼）\n`;
+  md += `\n`;
 
   if(doc.glossary && Object.keys(doc.glossary).length){
     md += `## 術語對照\n\n| 原文 | 譯名 |\n|---|---|\n`;
@@ -275,7 +291,8 @@ function exportMd(){
       const p = doc.paragraphs.find(x=>x.i===m.i);
       if(!p) return;
       const txt = (m.side==="orig" ? p.orig : p.trans) || "";
-      md += `- **¶${m.i}**（${m.side==="orig"?"原文":"譯文"}）：${txt.slice(m.s,m.e).trim()}\n`;
+      const pg = pageOf(p);
+      md += `- **¶${m.i}${pg ? "・p."+pg : ""}**（${m.side==="orig"?"原文":"譯文"}）：${txt.slice(m.s,m.e).trim()}\n`;
     });
     md += `\n`;
   });

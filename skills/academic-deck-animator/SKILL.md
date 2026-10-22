@@ -14,6 +14,7 @@ description: 學術簡報動畫引擎:以 slides_content.json 統一規格驅動
 
 兩引擎讀同一份 JSON,可同時輸出兩種格式。
 
+
 ## 核心哲學:動畫是論證的節拍器,不是裝飾
 
 學術簡報的觀眾(口試委員、審稿人、同行)對「AI 生成感」與「業配感」高度敏感。
@@ -80,6 +81,7 @@ python scripts/build_native_pptx.py slides_content.json -o deck.pptx
 # 拆頁模式:逐步動畫拆成連續頁面(轉 PDF 用,PPspliT 概念)
 python scripts/build_native_pptx.py slides_content.json -o deck_print.pptx --split
 ```
+
 
 ### 第 4 步:驗證與交付
 

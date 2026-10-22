@@ -4,6 +4,31 @@
 
 ---
 
+## v0.17.0 — 2026-10-22
+
+**這版沒有新增技能（一樣 38 支），是把幾支既有技能補強，並替 3 支技能附上測試案例。** 內容分三組。
+
+### 一、這一批的新功能
+- `bilingual-paper-reader`（論文雙欄閱讀）
+  - 論文轉出來的每一段都帶頁碼，閱讀器和讀書筆記都會顯示「第幾頁」。這裡的頁碼是 PDF 的頁序，不等於紙本上印的頁碼。
+  - 圖說（Fig.、Table 開頭那種文字）會被標出來，不再當成內文去翻譯或標色。
+  - 每頁都重複出現的頁首、頁尾會被剔除，被換頁切斷的段落會接回；剔除了什麼，轉檔結束時會列給你看。
+- `thesis-consistency-audit`（論文一致性稽核）：新增「主張帳本」。把摘要和討論裡的結果性句子一句一筆列出來，沒有證據的只能標「缺口」並寫明缺什麼，不會因為看起來合理就當成有證據。
+- `phd-researcher`（博士研究）：要宣稱「研究缺口」之前，先過四關：這個問題還沒被回答過嗎、補上之後讀者會改變什麼看法、做不做得完、資料拿不拿得到。每一關各自判定，不互相抵銷。
+- 測試案例：`literature-matrix-builder`、`thesis-consistency-audit`、`bilingual-paper-reader` 各附 6 個測試案例（`evals/evals.json`），包括正常流程、資料不全、該拒絕的要求、保密稿件、稿件裡夾帶指令句等情境。全部是示範資料，方便改技能之後回頭檢查有沒有退步。
+
+### 二、引用文獻的查核規則擴及 9 支技能
+- `academic-journal-polisher`、`citation-verifier`、`literature-matrix-builder`、`nstc-grant-writer`、`phd-researcher`、`q1-journal-polisher`、`research-orchestrator`、`response-letter-craftsman`、`thesis-consistency-audit` 都加了同一段「引用鐵律」，並在 `research-orchestrator` 新增 `references/citation-integrity.md` 說明細則。
+- 五條規則：不憑記憶寫文獻；交付前逐筆查證（存在、DOI 指向同一篇、作者、年份、期刊都對得上）；查不到不等於可以放，中文與本土文獻要人工核實並留下證據；沒通過的只能刪掉或標【待核實】，不拿資料庫裡「最像的那一篇」充數；寫「某篇發現了什麼」要有原文頁碼可查。
+
+### 三、研究架構圖的 PPTX 匯出修正
+- `research-framework-figure`（研究架構圖）：每種版式的變數方框都會畫出來，少畫任何一個就中止並說明缺哪個，不會默默漏掉。
+- PPTX 也會畫標題；比投影片大的圖會等比縮小放進去；方框裡的文字排法與 SVG 一致，PowerPoint 裡不再折行；雙控制變數框最多 2 組，超過會明確中止。
+
+另外，`NOTICE.md` 補上三處借鑑他人構想的致謝。
+
+---
+
 ## v0.16.1 — 2026-10-20
 
 **這版沒有新增技能（一樣 38 支），是小幅修訂。**

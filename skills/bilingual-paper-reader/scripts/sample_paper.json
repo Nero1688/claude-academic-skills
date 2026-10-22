@@ -3,6 +3,8 @@
   "title": "Job Autonomy and Employee Creativity: An Inverted U-Shaped Relationship",
   "source_file": "test_paper.pdf",
   "created": "2026-07-26",
+  "_note": "示範資料：page 欄與 page_count 是示範用的數字，並非由實際 PDF 抽取；真實檔案由 pdf_to_paper.py 產生，page 為段落起始頁（PDF 頁序）。",
+  "page_count": 2,
   "glossary": {
     "self-determination theory": "自我決定理論",
     "inverted U-shaped": "倒 U 型",
@@ -12,6 +14,7 @@
   "paragraphs": [
     {
       "i": 0,
+      "page": 1,
       "orig": "Employee creativity is widely seen as a source of organizational renewal, yet the role of job autonomy remains theoretically contested. We draw on self-determination theory to argue that employees benefit from autonomy only up to a point, beyond which unstructured freedom becomes a burden.",
       "trans": "員工創造力普遍被視為組織更新的來源，然而工作自主性所扮演的角色在理論上仍有爭議。本文採用自我決定理論（self-determination theory）觀點，主張員工只在一定程度內受益於自主性，超過該程度後，缺乏結構的自由反而成為負擔。",
       "marks": [
@@ -31,6 +34,7 @@
     },
     {
       "i": 1,
+      "page": 1,
       "orig": "Using survey data from 538 employees nested in 74 teams across eleven firms, we find an inverted U-shaped relationship between job autonomy and creativity (β₁ = 0.62, β₂ = -0.081, p < .01), with a turning point at 3.83 on a seven-point scale.",
       "trans": "本研究使用 11 家公司、74 個團隊共 538 位員工的問卷資料，發現工作自主性與創造力呈倒 U 型關係（β₁ = 0.62, β₂ = -0.081, p < .01），轉折點落在七點量表的 3.83。",
       "marks": [
@@ -50,6 +54,7 @@
     },
     {
       "i": 2,
+      "page": 2,
       "orig": "Our study relies on self-reported measures from a single time point, and we cannot fully rule out that unmeasured team climate drives the observed curvilinearity.",
       "trans": "本研究依賴單一時點的自陳式測量，且無法完全排除未測量的團隊氣氛才是造成上述曲線關係的真正原因。",
       "marks": [

@@ -34,3 +34,10 @@ https://github.com/qqfly1to19/awesome_proofreading_auto
   `small-business/shared/absent-is-not-zero.md` 的原則:空結果與沒檢查到長得一模一樣,
   零發現必須先交代掃到多少才有意義。本技能僅汲取此**原則**,以自己的程式與文字實作,
   **未複製其任何文字或程式碼**;`audit_docx.py` 整體仍依上方 CC BY-NC-SA 4.0 條款釋出。
+
+## 補充概念來源(2026-10-22 新增)
+
+- **WenyuChiou/ai-research-skills**
+  借鑑 WenyuChiou/ai-research-skills(MIT,https://github.com/WenyuChiou/ai-research-skills,2026-10-22)
+  的「主張帳本」概念(論文每個主張一筆、無證據者只能標缺口),據此新增
+  `references/claims-ledger.md` 並在維度 1 加一行指向。未複製其程式碼或文字。

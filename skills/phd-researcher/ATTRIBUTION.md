@@ -20,3 +20,11 @@ https://creativecommons.org/licenses/by-nc/4.0/
 本模組併入 phd-researcher 技能,僅供個人學術研究(非商業)使用,符合
 CC BY-NC 4.0 之非商業性條件。技能原有的階段一至階段三為使用者自有內容,
 不受本標示涵蓋。
+
+## 補充概念來源(2026-10-22 新增)
+
+- **WenyuChiou/ai-research-skills**
+  借鑑 WenyuChiou/ai-research-skills(MIT,https://github.com/WenyuChiou/ai-research-skills,2026-10-22)
+  的「三關卷宗」概念(開放、貢獻、可行三關各自裁定、硬性失敗不得抵銷、未評估視為未解決),
+  據此新增 `references/gap-gates.md` 並在階段三加一行指向;第四關「資料可得」為本技能自行增設。
+  未複製其程式碼或文字。

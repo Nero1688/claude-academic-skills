@@ -2,7 +2,7 @@
 
 **🌐 Language / 語言：[繁體中文](#繁體中文) · [English](#english)**
 
-**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.16.1 · 2026-10-20（部分技能的示範情境與說明文字改用較通用的說法）
+**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.17.0 · 2026-10-22（論文閱讀每段帶頁碼、論文稽核加主張帳本、研究缺口四關、引用文獻查核規則、架構圖 PPTX 修正）
 
 <p align="left">
   <img alt="skills" src="https://img.shields.io/badge/skills-38-blue">
@@ -43,6 +43,14 @@
 如果這裡有哪支技能幫你擋掉一個幻覺引用、省下一下午的洗資料、或讓 reviewer 2 沒那麼可怕——按顆 ⭐ 就是學術版的「被引用」：下一個需要的研究者靠它找到這裡。不用送審、不用 revise & resubmit。**就當它是開源研究工具版的「按讚、訂閱、開小鈴鐺」。** 🔔
 
 > ⚠️ 本專案與 Anthropic **無官方關聯**。部分技能需搭配外部工具或**付費資料庫（如 TEJ）**才能發揮完整功能。
+
+### 🆕 最新更新（v0.17.0 · 2026-10）
+
+這版沒有新增技能（一樣 38 支），是把幾支既有技能補強，並替 3 支技能附上測試案例：
+
+- **這一批的新功能**：`bilingual-paper-reader` 轉出的每一段都帶頁碼，圖說不再被當成內文，每頁重複的頁首頁尾會剔除；`thesis-consistency-audit` 新增「主張帳本」，沒有證據的主張只能標缺口；`phd-researcher` 宣稱研究缺口前先過四關；`literature-matrix-builder`、`thesis-consistency-audit`、`bilingual-paper-reader` 各附 6 個測試案例。
+- **引用文獻的查核規則**：9 支會列出文獻的技能都加了同一段規則，不憑記憶寫文獻、交付前逐筆查證、查不到不等於可以放、沒通過的只能刪掉或標【待核實】。
+- **研究架構圖的 PPTX 匯出修正**：`research-framework-figure` 的變數方框少畫會中止並說明缺哪個，PPTX 也會畫標題、大圖等比縮進投影片。
 
 ### 🆕 最新更新（v0.16.1 · 2026-10）
 
@@ -180,6 +188,14 @@ A bundle of **Claude Skills** covering the full research workflow. Once installe
 If a skill here caught a hallucinated citation, saved you an afternoon of data-wrangling, or made Reviewer 2 a little less terrifying — a ⭐ is the academic equivalent of a citation: it's how the next researcher finds this. No peer review, no revise-and-resubmit required. **Think of it as the "like, subscribe, and hit the bell" of open-source research tools.** 🔔
 
 > ⚠️ **Not affiliated with Anthropic.** Some skills require external tools or a **paid database (e.g., TEJ)** for full functionality.
+
+### 🆕 What's new (v0.17.0 · 2026-10)
+
+No new skills (still 38) — several existing skills got stronger, and three of them now ship with test cases:
+
+- **New in this batch**: `bilingual-paper-reader` gives every paragraph a page number, no longer treats figure captions as body text, and drops running headers and footers; `thesis-consistency-audit` adds a claims ledger (a claim with no evidence can only be marked as a gap); `phd-researcher` runs a four-gate check before you claim a research gap; `literature-matrix-builder`, `thesis-consistency-audit` and `bilingual-paper-reader` each include 6 test cases.
+- **Citation rules**: nine skills that produce reference lists now share one rule — never write references from memory, verify every one before delivery, "not found" does not mean "fine to keep", and anything unverified is either removed or marked as pending.
+- **PPTX export fix for research framework figures**: `research-framework-figure` now stops with a clear message if a variable box would be missing, also draws the title in PPTX, and scales oversized figures to fit the slide.
 
 ### 🆕 What's new (v0.16.1 · 2026-10)
 

@@ -20,10 +20,26 @@ framework_figure.py — 研究架構圖（概念模型圖）產生器
 【用法】
     python framework_figure.py spec.json -o fig.svg
     python framework_figure.py spec.json -o fig.pptx --format pptx
-    python framework_figure.py --template mediation_dual_controls --demo -o demo.svg
+    python framework_figure.py --demo -o demo.svg      # 內建示範規格（mediation_dual_controls 版式）
     python framework_figure.py --list-templates
+（版式由規格的 template 欄位決定，沒有 --template 選項。）
 
-last_verified: 2026-07-26
+【完整性自檢（2026-10-20 起）】
+輸出前一律先核對「規格應有的變數方框數」與「版面實際畫出的方框數」：不符就在 stderr
+列出缺哪些變數（label），以 exit code 3 結束，不寫檔、不印「成功」。PPTX 另核對
+箭頭數與假說標籤數是否等於 SVG 的 class="conn"／class="hypo" 數（--allow-partial
+只豁免缺 svg2drawingml 時的這兩項，方框數檢查不可豁免）。
+mediation_dual_controls 至多畫 2 組 controls（下排左右各一）；給 3 組以上同樣 exit 3。
+exit code：0 成功；1 輸入錯誤；2 缺 svg2drawingml 且未加 --allow-partial；3 圖與規格不符。
+
+【PPTX 投影片】
+固定 16:9（13.333×7.5 吋）。圖比投影片大時（例如 PRISMA 版式），整張圖連同字級等比縮小
+到放得進投影片；放得下的圖不縮放。規格有 title 時 PPTX 也畫標題文字框；PRISMA 左側
+階段標籤旁的細直線畫成原生直線（無箭頭頭、不以 conn 命名，不計入箭頭）。
+方框內文字照 SVG 排：不自動換行、單項置中、多項編號靠左，每行基線對齊 SVG（字級與幾何同用
+1 SVG 單位＝0.62 pt；行距與段前距只用整數點，因為 PowerPoint 會捨入小數點）。
+
+last_verified: 2026-10-20
 """
 
 from __future__ import annotations
@@ -60,8 +76,8 @@ DEFAULTS = {
 }
 
 TEMPLATES = {
-    "mediation_dual_controls": "中介模型＋雙控制變數框（每個依變數各一組控制變數）",
-    "mediation": "簡單中介模型 X→M→Y（單一控制變數框，可省略）",
+    "mediation_dual_controls": "中介模型＋雙控制變數框（每個依變數各一組控制變數，至多 2 組）",
+    "mediation": "簡單中介模型 X→M→Y（不畫控制變數框；需要控制變數框請改用 mediation_dual_controls）",
     "moderation": "調節模型 W 調節 X→Y（調節箭頭指向路徑中點）",
     "moderated_mediation": "被調節的中介 X→M→Y，W 調節其中一條路徑",
     "serial_mediation": "序列中介 X→M1→M2→Y",
@@ -129,6 +145,17 @@ class Box:
             "right": (self.x + self.w, self.cy),
         }[side]
 
+    # 文字基線相對方框頂端的距離（SVG 單位），與 svg() 用的是同一套公式；PPTX 匯出靠它把
+    # 框內每一行對到 SVG 的位置（測試逐框核對兩者一致，改 svg() 的排法時兩邊要一起改）。
+    def header_baseline(self) -> float:
+        return self.header_h / 2 + self.st["font_size_header"] * 0.36
+
+    def item_baseline(self, i: int) -> float:
+        """第 i 項（從 1 起）條列的基線。"""
+        st = self.st
+        return (self.header_h + st["box_pad_y"] + (i - 1) * st["line_height"]
+                + st["font_size_item"] * 0.9)
+
     def svg(self) -> str:
         st = self.st
         out = [
@@ -172,6 +199,15 @@ class Box:
         return "\n".join(out)
 
 
+# 假說標籤底框的尺寸常數（SVG 單位）。arrow() 用它們把底框沿線的法線方向推開（底框
+# 完全避開線）；PPTX 匯出不再另算位置，而是「從 SVG 讀回那個底框 rect」放標籤文字框，
+# 並用 HYPO_TEXT_DY（文字基線相對底框中心的下移量）確認 rect 與文字配得上對。
+HYPO_HALF_W = 22
+HYPO_HALF_H = 13
+HYPO_GAP = 4
+HYPO_TEXT_DY = 6
+
+
 def arrow(p1, p2, st, label="", dashed=False, curve=0.0) -> str:
     """畫一條帶箭頭的線；curve≠0 時畫二次貝茲曲線（控制變數用虛線彎箭頭）。"""
     x1, y1 = p1
@@ -204,7 +240,7 @@ def arrow(p1, p2, st, label="", dashed=False, curve=0.0) -> str:
         nx, ny = -dy / n, dx / n
         if ny > 0 or (ny == 0 and nx < 0):  # 一律放線的上方；垂直線放右側
             nx, ny = -nx, -ny
-        half_w, half_h, gap = 22, 13, 4
+        half_w, half_h, gap = HYPO_HALF_W, HYPO_HALF_H, HYPO_GAP
         off = abs(nx) * half_w + abs(ny) * half_h + gap
         lx, ly = mx + nx * off, my + ny * off  # 方框中心
         out.append(
@@ -212,7 +248,7 @@ def arrow(p1, p2, st, label="", dashed=False, curve=0.0) -> str:
             f'height="{2 * half_h}" fill="{st["fill"]}" stroke="none"/>'
         )
         out.append(
-            f'<text class="hypo" x="{lx:.1f}" y="{ly + 6:.1f}" text-anchor="middle" '
+            f'<text class="hypo" x="{lx:.1f}" y="{ly + HYPO_TEXT_DY:.1f}" text-anchor="middle" '
             f'font-family="{esc(st["font_family"])}" font-size="{st["font_size_hypo"]}" '
             f'font-weight="bold" fill="{st["text_color"]}">{esc(label)}</text>'
         )
@@ -220,11 +256,18 @@ def arrow(p1, p2, st, label="", dashed=False, curve=0.0) -> str:
 
 
 # ── 版式：中介＋雙控制變數框（使用者附圖的標準版式）────────────────────
-def layout_mediation_dual_controls(spec: dict, st: dict) -> tuple[str, float, float]:
+# 下排只有左右兩個位置；第 3 組以後的 controls 版面不畫，由 _require_boxes_match_spec()
+# 攔下並說明上限（舊版第 3 組會疊在 x=0、程式照樣 exit 0）。
+_DUAL_CONTROLS_MAX = 2
+
+
+def layout_mediation_dual_controls(spec: dict, st: dict) -> tuple[str, float, float, list[Box]]:
+    """回傳 (SVG 片段, W, H, 實際畫出的 Box 清單)；PPTX 匯出與完整性自檢都吃這份 Box。"""
     m = Box(spec["m"]["label"], spec["m"].get("items", []), st)
     x = Box(spec["x"]["label"], spec["x"].get("items", []), st, min_w=250)
     y = Box(spec["y"]["label"], spec["y"].get("items", []), st, min_w=330)
-    ctrls = [Box(c["label"], c.get("items", []), st) for c in spec.get("controls", [])]
+    ctrls = [Box(c["label"], c.get("items", []), st)
+             for c in spec.get("controls", [])[:_DUAL_CONTROLS_MAX]]
 
     mg = st["margin"]
     gap_v = 90          # 上排與中排的垂直間距
@@ -254,7 +297,8 @@ def layout_mediation_dual_controls(spec: dict, st: dict) -> tuple[str, float, fl
 
     H = (max([c.y + c.h for c in ctrls]) if ctrls else mid_y + max(x.h, y.h)) + mg
 
-    parts = [b.svg() for b in [m, x, y] + ctrls]
+    drawn = [m, x, y] + ctrls
+    parts = [b.svg() for b in drawn]
     hyp = spec.get("hypotheses", {})
 
     # H1：X → M（左下往右上）
@@ -290,11 +334,16 @@ def layout_mediation_dual_controls(spec: dict, st: dict) -> tuple[str, float, fl
                 curve=55 if i == 0 else -55,
             )
         )
-    return "\n".join(parts), W, H
+    return "\n".join(parts), W, H, drawn
 
 
-def layout_generic(spec: dict, st: dict) -> tuple[str, float, float]:
-    """中介／調節／被調節的中介／序列中介的通用水平版式。"""
+def layout_generic(spec: dict, st: dict) -> tuple[str, float, float, list[Box]]:
+    """中介／調節／被調節的中介／序列中介的通用水平版式。
+
+    回傳 (SVG 片段, W, H, 實際畫出的 Box 清單)。注意本版式「不畫」controls；
+    非序列版式只畫第一個中介；序列版式不畫 moderator——規格含這些欄位時，
+    由 _require_boxes_match_spec() 攔下，不會靜默丟掉。
+    """
     tpl = spec.get("template", "mediation")
     mg = st["margin"]
     nodes: list[Box] = []
@@ -328,7 +377,7 @@ def layout_generic(spec: dict, st: dict) -> tuple[str, float, float]:
                 )
             )
         H = top_y + row_h + mg
-        return "\n".join(parts), W, H
+        return "\n".join(parts), W, H, list(nodes)
 
     # 中介：X 左、M 上中、Y 右
     mb = mbs[0] if mbs else None
@@ -364,8 +413,9 @@ def layout_generic(spec: dict, st: dict) -> tuple[str, float, float]:
         parts.append(wb.svg())
         midp = ((xb.x + xb.w + yb.x) / 2, xb.cy)
         parts.append(arrow((wb.cx, wb.y), midp, st))
+        nodes.append(wb)
         H = wb.y + wb.h + mg
-    return "\n".join(parts), W, H
+    return "\n".join(parts), W, H, nodes
 
 
 # ── 版式：樣本流程圖（sample_flow：PRISMA 2020／樣本刪減圖）──────────────
@@ -602,19 +652,25 @@ def _layout_sample_flow_boxes(spec: dict, st: dict) -> dict:
     )
 
 
-def layout_sample_flow(spec: dict, st: dict) -> tuple[str, float, float]:
+# PRISMA 直式階段標籤旁細直線（裝飾線，沒有箭頭頭）的線寬；SVG 與 PPTX 共用。
+_STAGE_LINE_W = 1
+
+
+def layout_sample_flow(spec: dict, st: dict) -> tuple[str, float, float, list[Box]]:
     """樣本流程圖（PRISMA 2020 / 樣本刪減圖）。所有框、箭頭、標籤皆為具體 SVG
     元素（<rect>/<path>/<line>/<text>），供 count_elements.py 逐格式清點比對。
+    回傳 (SVG 片段, W, H, 實際畫出的 Box 清單)。
     """
     geo = _layout_sample_flow_boxes(spec, st)
-    parts = [b.svg() for b in geo["main"] + geo["side"]]
+    drawn = geo["main"] + geo["side"]
+    parts = [b.svg() for b in drawn]
     for fb, fs, tb, ts, dashed in geo["arrows"]:
         parts.append(arrow(fb.anchor(fs), tb.anchor(ts), st, dashed=dashed))
     for lab in geo.get("stage_labels", []):
         lx, y0, y1 = lab["lx"], lab["y0"], lab["y1"]
         parts.append(
             f'<line x1="{lx:.1f}" y1="{y0:.1f}" x2="{lx:.1f}" y2="{y1:.1f}" '
-            f'stroke="{st["stroke"]}" stroke-width="1"/>'
+            f'stroke="{st["stroke"]}" stroke-width="{_STAGE_LINE_W}"/>'
         )
         parts.append(
             f'<text x="{lab["cx"]:.1f}" y="{lab["cy"]:.1f}" text-anchor="middle" '
@@ -622,26 +678,170 @@ def layout_sample_flow(spec: dict, st: dict) -> tuple[str, float, float]:
             f'font-weight="bold" fill="{st["text_color"]}" '
             f'transform="rotate(-90 {lab["cx"]:.1f} {lab["cy"]:.1f})">{esc(lab["text"])}</text>'
         )
-    return "\n".join(parts), geo["W"], geo["H"]
+    return "\n".join(parts), geo["W"], geo["H"], drawn
+
+
+def _style(spec: dict) -> dict:
+    st = dict(DEFAULTS)
+    st.update(spec.get("style", {}))
+    return st
+
+
+def _layout(spec: dict, st: dict) -> tuple[str, float, float, list[Box]]:
+    """版式分派的唯一入口：回傳 (SVG 片段, W, H, 實際畫出的 Box 清單)。
+
+    幾何單一來源——build_svg 與 build_pptx 都從這裡拿 Box，PPTX 不再另外重算一份
+    方框位置（舊版只重寫了 sample_flow 與 mediation_dual_controls，其他版式的
+    PPTX 變數方框是空的，程式卻照樣 exit 0 並印「成功」）。
+    """
+    tpl = spec.get("template", "mediation")
+    if tpl == "mediation_dual_controls":
+        return layout_mediation_dual_controls(spec, st)
+    if tpl == "sample_flow":
+        return layout_sample_flow(spec, st)
+    return layout_generic(spec, st)
+
+
+# ── 完整性自檢：規格要求的變數方框，版面必須真的畫出來 ─────────────────────
+_EXIT_INCOMPLETE = 3
+# PRISMA 版式結構固定：主欄 6 框（已識別／移除重複／篩選／檢索／評估／納入）＋右側 3 框
+# （篩選排除／無法取得／資格排除）。寫成常數而不是沿用版面函式的框數，這樣版面少畫
+# 一框時才攔得到；日後版式真的改了框數，這裡會報錯逼你同步更新（並更新測試）。
+_PRISMA_BOX_COUNT = 9
+
+
+def _incomplete_exit(lines: list[str]) -> None:
+    """完整性自檢不過的唯一出口：stderr 印明細、exit code 3，呼叫端不得再寫檔。"""
+    print("\n".join(lines), file=sys.stderr)
+    raise SystemExit(_EXIT_INCOMPLETE)
+
+
+def _expected_boxes(spec: dict) -> list[tuple[str, str]]:
+    """只看規格、不看版面程式：規格要求畫出的變數方框，回傳 [(角色, label)]。
+
+    x、y、m（或 mediators 逐個）、moderator、controls 逐個，各算一框。
+    sample_flow 不走這裡（見 _expected_sample_flow_count）。
+    """
+    out: list[tuple[str, str]] = []
+    for key in ("x", "y"):
+        d = spec.get(key)
+        if d:
+            out.append((key, str(d.get("label", ""))))
+    if spec.get("mediators"):
+        for i, d in enumerate(spec["mediators"], 1):
+            out.append((f"mediators[{i}]", str(d.get("label", ""))))
+    elif spec.get("m"):
+        out.append(("m", str(spec["m"].get("label", ""))))
+    if spec.get("moderator"):
+        out.append(("moderator", str(spec["moderator"].get("label", ""))))
+    for i, c in enumerate(spec.get("controls") or [], 1):
+        out.append((f"controls[{i}]", str(c.get("label", ""))))
+    return out
+
+
+def _expected_sample_flow_count(spec: dict) -> int:
+    """sample_flow 應有的方框數：attrition＝2×steps−1（主欄 N 框＋N−1 個排除說明框）；
+    prisma＝固定結構。未知 mode 直接報錯，不猜。"""
+    mode = spec.get("mode")
+    if mode == "attrition":
+        return 2 * len(spec.get("steps") or []) - 1
+    if mode == "prisma":
+        return _PRISMA_BOX_COUNT
+    _sample_flow_error(
+        f"template 'sample_flow' 需要 mode 欄位為 'prisma' 或 'attrition'（收到：{mode!r}）"
+    )
+    return 0  # 不可達（_sample_flow_error 一定 raise）
+
+
+def _require_boxes_match_spec(spec: dict, boxes: list[Box]) -> None:
+    """規格要求的變數方框 vs 版面實際交出的 Box：不符就印明細、exit 3，絕不放行。
+
+    SVG 與 PPTX 兩條輸出路徑都先過這關，過了才寫檔。版式不畫的欄位
+    （例如 mediation 的 controls、serial_mediation 的 moderator）也在這裡被攔下，
+    而不是靜默從圖上消失。
+    """
+    tpl = spec.get("template", "mediation")
+    drawn = [str(b.label) for b in boxes]
+
+    if tpl == "sample_flow":
+        n_exp = _expected_sample_flow_count(spec)
+        if len(boxes) == n_exp:
+            return
+        _incomplete_exit([
+            f"錯誤：版式 sample_flow（mode={spec.get('mode')}）的圖與規格不符，已中止，未寫出任何檔案。",
+            f"  規格應有 {n_exp} 個方框，版面實際只畫出 {len(boxes)} 個。",
+            "  此版式的框由 steps／sources 欄位決定，沒有逐變數 label 可比對；"
+            "實際畫出的框標題：" + "、".join(drawn),
+        ])
+        return
+
+    expected = _expected_boxes(spec)
+    pool: dict[str, int] = {}
+    for label in drawn:
+        pool[label] = pool.get(label, 0) + 1
+    missing: list[tuple[str, str]] = []
+    for role, label in expected:
+        if pool.get(label, 0) > 0:
+            pool[label] -= 1
+        else:
+            missing.append((role, label))
+    extra = [label for label, n in pool.items() for _ in range(n)]
+    if not missing and not extra:
+        return
+
+    lines = [
+        f"錯誤：版式 {tpl} 的圖與規格不符，已中止，未寫出任何檔案。",
+        f"  規格應有 {len(expected)} 個變數方框，版面實際只畫出 {len(boxes)} 個。",
+    ]
+    if missing:
+        lines.append("  缺少的變數：" + "；".join(f"{r}（label：{l}）" for r, l in missing))
+    if extra:
+        lines.append("  版面多畫了規格沒有的框：" + "；".join(extra))
+    kinds = {r.split("[")[0] for r, _ in missing}
+    hints = []
+    if "controls" in kinds and tpl == "mediation_dual_controls":
+        hints.append(
+            f"版式 mediation_dual_controls 最多 {_DUAL_CONTROLS_MAX} 組 controls（下排左右各一，"
+            f"各以虛線彎箭頭指向其 target）；規格給了 {len(spec.get('controls') or [])} 組，"
+            f"第 {_DUAL_CONTROLS_MAX + 1} 組起不會畫。請把控制變數合併成至多 "
+            f"{_DUAL_CONTROLS_MAX} 組（例如依應變數 M、Y 各一組）"
+        )
+    elif "controls" in kinds:
+        hints.append(
+            f"版式 {tpl} 不畫控制變數框：要控制變數框請改用 template "
+            "\"mediation_dual_controls\"，或從規格移除 controls 欄位"
+        )
+    if "moderator" in kinds:
+        hints.append(
+            f"版式 {tpl} 不畫調節變數框：請改用 \"moderation\" 或 \"moderated_mediation\"，"
+            "或從規格移除 moderator 欄位"
+        )
+    if "mediators" in kinds:
+        hints.append(
+            f"版式 {tpl} 只畫第一個中介框：多個中介請改用 \"serial_mediation\"，"
+            "或只保留一個中介"
+        )
+    if not hints:
+        hints.append("請檢查規格欄位是否為此版式所支援（見 references/framework-figure-spec.md）")
+    lines.append("  建議：" + "；".join(hints))
+    _incomplete_exit(lines)
 
 
 def build_svg(spec: dict) -> str:
-    st = dict(DEFAULTS)
-    st.update(spec.get("style", {}))
-    tpl = spec.get("template", "mediation")
+    st = _style(spec)
+    body, W, H, boxes = _layout(spec, st)
+    _require_boxes_match_spec(spec, boxes)
+    return _compose_svg(spec, st, body, W, H)
 
-    if tpl == "mediation_dual_controls":
-        body, W, H = layout_mediation_dual_controls(spec, st)
-    elif tpl == "sample_flow":
-        body, W, H = layout_sample_flow(spec, st)
-    else:
-        body, W, H = layout_generic(spec, st)
 
+def _compose_svg(spec: dict, st: dict, body: str, W: float, H: float) -> str:
+    """把版面片段包成完整 SVG（標題、marker 定義、背景）。"""
     title = spec.get("title", "")
     title_svg = ""
     if title:
+        # class="title"：給 PPTX 匯出讀回標題位置與字級用（同 conn／hypo 的語意標記）
         title_svg = (
-            f'<text x="{W / 2:.1f}" y="{st["margin"] * 0.75:.1f}" text-anchor="middle" '
+            f'<text class="title" x="{W / 2:.1f}" y="{st["margin"] * 0.75:.1f}" text-anchor="middle" '
             f'font-family="{esc(st["font_family"])}" font-size="{st["font_size_header"] + 4}" '
             f'font-weight="bold" fill="{st["text_color"]}">{esc(title)}</text>'
         )
@@ -661,12 +861,58 @@ def build_svg(spec: dict) -> str:
 
 
 # ── PPTX 匯出（可選，需 python-pptx）────────────────────────────────────
+# PPTX 內所有圖形與字級共用同一個換算：1 SVG 單位 = _PPTX_PT_PER_UNIT × fit 點（pt）。
+# 方框、假說標籤文字框、連接線（custGeom）、標題、階段標籤與其細直線、所有字級都乘這同一個
+# 係數。舊版有兩次不一致：方框乘 0.75 px、連接線 1.0 px（箭頭偏離方框，2026-10-20 第一輪已修）；
+# 幾何 0.75 px＝0.5625 pt、字級卻是 0.62 pt（字比框大約 10%，長的一行在 PowerPoint 被折成
+# 兩行，第三輪修）。現在字級維持 0.62 pt，幾何跟著放大到同一個 0.62 pt，字與框的比例＝SVG。
+#
+# fit（≤1，只縮不放）：投影片固定 16:9 13.333×7.5 吋（PowerPoint 預設），圖比投影片大時
+# （PRISMA 版式高 1027 單位 × 0.62 ≈ 637 pt > 540 pt），整張圖連同字級依 W/H 等比縮小到
+# 放得進投影片。
+# 不採「依 W/H 改投影片尺寸」的理由：PPTX 的用途是貼進使用者自己的 16:9 口試簡報再微調，
+# 形狀貼過去保留絕對尺寸——非標準尺寸投影片上的圖貼進 16:9 簡報照樣溢出；各版式的
+# 投影片尺寸一致，也才能整張投影片直接重複使用。
+_PPTX_PT_PER_UNIT = 0.62
+_EMU_PER_PT = 12700
+_SLIDE_W_EMU = int(13.333 * 914400)
+_SLIDE_H_EMU = int(7.5 * 914400)
+# 單行文字框垂直置中時，基線約在框中心下方 0.3em（= HYPO_TEXT_DY／font_size_hypo）；
+# 標題與階段標籤文字框用它把 PPTX 基線對到 SVG 基線，框高 1.3em。
+_BASELINE_EM = 0.3
+_LINE_BOX_EM = 1.3
+# PowerPoint 段落行距設「固定值」L 時，基線約在該行頂端往下 0.77L。2026-10-20 以 PowerPoint
+# 實機匯出 PNG 與 Edge 渲染的 SVG 同比例逐像素比對量得（未校正前標題列與條列整體比 SVG 低約
+# 5 單位）。方框內各行的行距與段前距由此反推，使每行基線落在 Box.header_baseline／item_baseline。
+_PPT_EXACT_BASELINE = 0.77
+_SVG_NS = "{http://www.w3.org/2000/svg}"
+
+
+def _pptx_fit(fig_w: float, fig_h: float) -> float:
+    """整張圖（SVG viewBox 寬 fig_w、高 fig_h）放進投影片所需的等比縮放倍率，≤1。"""
+    unit = _EMU_PER_PT * _PPTX_PT_PER_UNIT
+    return min(1.0, _SLIDE_W_EMU / (fig_w * unit), _SLIDE_H_EMU / (fig_h * unit))
+
+
+def _scale_cmds(cmds: list, k: float) -> list:
+    """把 svg2drawingml.parse_path 的指令串座標整體乘上 k（連接線與方框同一座標框）。"""
+    return [(seg[0],) + tuple((p[0] * k, p[1] * k) for p in seg[1:]) for seg in cmds]
+
+
+def _expected_box_count(spec: dict) -> int:
+    """規格應有的變數方框數（只看規格，不看版面程式）。"""
+    if spec.get("template", "mediation") == "sample_flow":
+        return _expected_sample_flow_count(spec)
+    return len(_expected_boxes(spec))
+
+
 def build_pptx(spec: dict, out_path: str, allow_partial: bool = False) -> None:
     try:
         from pptx import Presentation
         from pptx.util import Emu, Pt
         from pptx.dml.color import RGBColor
-        from pptx.enum.shapes import MSO_SHAPE
+        from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+        from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
         from pptx.oxml import parse_xml
         from pptx.oxml.ns import qn
         from lxml import etree  # noqa: F401  (python-pptx 依賴，確認可用)
@@ -676,11 +922,39 @@ def build_pptx(spec: dict, out_path: str, allow_partial: bool = False) -> None:
             "（SVG 輸出不需要任何套件，可改用 --format svg）"
         )
 
-    st = dict(DEFAULTS)
-    st.update(spec.get("style", {}))
+    st = _style(spec)
+    tpl = spec.get("template", "mediation")
 
-    # 以 SVG 版面為基準換算：1 SVG 單位 = 9525 EMU * scale
-    scale = 9525 * 0.75
+    # ── 1. 幾何單一來源：Box 直接取自版面函式實際畫出的那批，不另外重算 ──────
+    body, W, H, boxes = _layout(spec, st)
+    # 方框完整性檢查「永遠執行」，--allow-partial 不豁免（缺框＝內容不全，不是缺套件）
+    _require_boxes_match_spec(spec, boxes)
+    svg_text = _compose_svg(spec, st, body, W, H)
+    # sample_flow 的直式階段標籤不是 Box 也不是 conn：照舊另取（同一個純函式、同樣輸入）
+    stage_labels = (
+        _layout_sample_flow_boxes(spec, st).get("stage_labels", [])
+        if tpl == "sample_flow" else []
+    )
+
+    import xml.etree.ElementTree as _ET
+    root = _ET.fromstring(svg_text)
+    svg_conn = sum(1 for el in root.iter()
+                   if el.tag == _SVG_NS + "path" and el.get("class") == "conn")
+    svg_hypo = sum(1 for el in root.iter()
+                   if el.tag == _SVG_NS + "text" and el.get("class") == "hypo")
+    svg_titles = [el for el in root.iter()
+                  if el.tag == _SVG_NS + "text" and el.get("class") == "title"]
+    # 階段標籤細直線＝垂直、沒有 marker-end 的 <line>（方框分隔線一律水平，不會混進來）
+    svg_stage_lines = sum(1 for el in root.iter()
+                          if el.tag == _SVG_NS + "line" and not el.get("marker-end")
+                          and el.get("x1") == el.get("x2"))
+
+    # 圖的實際尺寸以 SVG viewBox 為準（含標題多留的高度），據以算出放進投影片的 fit
+    fig_w, fig_h = float(root.get("width")), float(root.get("height"))
+    fit = _pptx_fit(fig_w, fig_h)
+    fpt = _PPTX_PT_PER_UNIT * fit   # 1 SVG 單位 = fpt 點：幾何與字級同一個換算
+    scale = _EMU_PER_PT * fpt       # 1 SVG 單位的 EMU 數（所有圖形共用）
+    k = scale / 9525                # 同上，以 px 計（svg2drawingml 的路徑座標單位）
 
     def set_font(run, size, bold=True):
         run.font.size = Pt(size)
@@ -693,98 +967,29 @@ def build_pptx(spec: dict, out_path: str, allow_partial: bool = False) -> None:
         rPr.append(ea)
 
     prs = Presentation()
-    prs.slide_width = Emu(int(13.333 * 914400))
-    prs.slide_height = Emu(int(7.5 * 914400))
+    prs.slide_width = Emu(_SLIDE_W_EMU)
+    prs.slide_height = Emu(_SLIDE_H_EMU)
     slide = prs.slides.add_slide(prs.slide_layouts[6])
+    spTree = slide.shapes._spTree
 
-    tpl = spec.get("template", "mediation")
-    if tpl == "mediation_dual_controls":
-        _, W, H = layout_mediation_dual_controls(spec, st)
-    elif tpl == "sample_flow":
-        _, W, H = layout_sample_flow(spec, st)
-    else:
-        _, W, H = layout_generic(spec, st)
+    def next_shape_id() -> int:
+        # 連接線是直接塞 XML 的，編號要自己避開 python-pptx 已發出去的 id，免得重號
+        ids = [int(v) for v in spTree.xpath(".//p:cNvPr/@id")]
+        return max(ids + [1]) + 1
 
-    # 重建 Box 幾何以放置 PPTX 圖形
-    boxes: list[Box] = []
-    stage_labels_for_pptx: list[dict] = []
-    if tpl == "sample_flow":
-        _sf_geo = _layout_sample_flow_boxes(spec, st)
-        boxes = _sf_geo["main"] + _sf_geo["side"]
-        stage_labels_for_pptx = _sf_geo.get("stage_labels", [])
-    elif tpl == "mediation_dual_controls":
-        m = Box(spec["m"]["label"], spec["m"].get("items", []), st)
-        xb = Box(spec["x"]["label"], spec["x"].get("items", []), st, min_w=250)
-        yb = Box(spec["y"]["label"], spec["y"].get("items", []), st, min_w=330)
-        cs = [Box(c["label"], c.get("items", []), st) for c in spec.get("controls", [])]
-        mg, gap_v, gap_h = st["margin"], 90, 110
-        top_w = max(m.w, xb.w + yb.w + gap_h * 2)
-        bot_w = sum(c.w for c in cs) + (100 if len(cs) > 1 else 0)
-        Wp = max(top_w, bot_w) + mg * 2
-        m.x, m.y = (Wp - m.w) / 2, mg
-        mid_y = m.y + m.h + gap_v
-        xb.x, xb.y = mg + 20, mid_y
-        yb.x, yb.y = Wp - mg - 20 - yb.w, mid_y - 10
-        bot_y = max(xb.y + xb.h, yb.y + yb.h) + 95
-        if cs:
-            if len(cs) == 1:
-                cs[0].x = (Wp - cs[0].w) / 2
-            else:
-                cs[0].x, cs[1].x = mg + 20, Wp - mg - 20 - cs[1].w
-            for c in cs:
-                c.y = bot_y
-        boxes = [m, xb, yb] + cs
-
-    # ── 箭頭與假說標籤：由 SVG 轉成原生 custGeom 形狀 ──────────────
+    # ── 2. 箭頭與假說標籤：由 SVG 轉成原生 custGeom 形狀 ─────────────────────
     # python-pptx 畫不出曲線箭頭，因此以 SVG 為單一事實來源，
     # 用 svg2drawingml 做確定性轉換。缺這段會靜默丟失所有箭頭。
-    arrows_added = 0
+    # 假說標籤文字框：直接讀回 SVG 裡那個底框 rect（arrow() 已沿法線把它推到線外），
+    # 中心與大小與底框一致，文字水平＋垂直置中、四邊內距 0。
+    problems: list[str] = []
+    conn_added = hypo_added = 0
+    svg_ok = True
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
     try:
-        import xml.etree.ElementTree as _ET
-        import sys as _sys, os as _os
-        _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-        from svg2drawingml import (
-            SVG_NS, parse_path, path_bbox, build_path_shape_xml, scan_svg,
-        )
-
-        svg_text = build_svg(spec)
-        info = scan_svg(svg_text)
-        if info["unsupported"]:
-            print(f"注意：SVG 含本轉換器不支援的元素 {info['unsupported']}，"
-                  f"該部分不會出現在 PPTX（不靜默略過，特此告知）。")
-
-        root = _ET.fromstring(svg_text)
-        spTree = slide.shapes._spTree
-        sid = 900
-        for el in root.iter():
-            tag = el.tag.replace(SVG_NS, "")
-            cls = el.get("class", "")
-            if tag == "path" and cls == "conn":
-                cmds = parse_path(el.get("d", ""))
-                if not cmds:
-                    continue
-                bb = path_bbox(cmds)
-                sid += 1
-                xml = build_path_shape_xml(
-                    sid, f"conn{sid}", cmds, bb,
-                    fill="none", stroke=el.get("stroke", "#000000"),
-                    width_px=el.get("stroke-width", 1.8),
-                    dashed=bool(el.get("stroke-dasharray")),
-                    arrow_end=bool(el.get("marker-end")),
-                )
-                spTree.append(parse_xml(xml))
-                arrows_added += 1
-            elif tag == "text" and cls == "hypo":
-                tx, ty = float(el.get("x", 0)), float(el.get("y", 0))
-                tb = slide.shapes.add_textbox(
-                    Emu(int((tx - 28) * scale)), Emu(int((ty - 24) * scale)),
-                    Emu(int(56 * scale)), Emu(int(28 * scale)))
-                tf = tb.text_frame
-                tf.word_wrap = False
-                tf.paragraphs[0].text = el.text or ""
-                if tf.paragraphs[0].runs:
-                    set_font(tf.paragraphs[0].runs[0], st["font_size_hypo"] * 0.62)
-                arrows_added += 1
+        from svg2drawingml import parse_path, path_bbox, build_path_shape_xml, scan_svg
     except ImportError as e:
         if not allow_partial:
             print(
@@ -794,9 +999,67 @@ def build_pptx(spec: dict, out_path: str, allow_partial: bool = False) -> None:
                 file=sys.stderr,
             )
             raise SystemExit(2)
-        print(f"警告：svg2drawingml 載入失敗（{e}），本次 PPTX 將不含箭頭"
-              "（--allow-partial 已明確接受此殘缺結果）。")
+        print(f"警告：svg2drawingml 載入失敗（{e}），本次 PPTX 將不含箭頭與假說標籤"
+              "（--allow-partial 已明確接受此殘缺結果；方框檢查不受影響）。")
+        svg_ok = False
 
+    if svg_ok:
+        info = scan_svg(svg_text)
+        if info["unsupported"]:
+            print(f"注意：SVG 含本轉換器不支援的元素 {info['unsupported']}，"
+                  f"該部分不會出現在 PPTX（不靜默略過，特此告知）。")
+        pending_rect = None  # arrow() 先輸出底框 rect、緊接著才是 class="hypo" 的文字
+        for el in root.iter():
+            tag = el.tag.replace(_SVG_NS, "")
+            cls = el.get("class", "")
+            if tag == "rect" and el.get("stroke") == "none":
+                pending_rect = el
+            elif tag == "path" and cls == "conn":
+                cmds = parse_path(el.get("d", ""))
+                if not cmds:
+                    continue
+                cmds = _scale_cmds(cmds, k)
+                bb = path_bbox(cmds)
+                sid = next_shape_id()
+                xml = build_path_shape_xml(
+                    sid, f"conn{sid}", cmds, bb,
+                    fill="none", stroke=el.get("stroke", "#000000"),
+                    width_px=el.get("stroke-width", 1.8),
+                    dashed=bool(el.get("stroke-dasharray")),
+                    arrow_end=bool(el.get("marker-end")),
+                )
+                spTree.append(parse_xml(xml))
+                conn_added += 1
+            elif tag == "text" and cls == "hypo":
+                rect, pending_rect = pending_rect, None
+                tx, ty = float(el.get("x", 0)), float(el.get("y", 0))
+                if rect is None:
+                    problems.append(f"假說標籤「{el.text}」前找不到 SVG 底框 rect")
+                    continue
+                rx, ry = float(rect.get("x")), float(rect.get("y"))
+                rw, rh = float(rect.get("width")), float(rect.get("height"))
+                if (abs(rx + rw / 2 - tx) > 0.6
+                        or abs(ry + rh / 2 + HYPO_TEXT_DY - ty) > 0.6):
+                    problems.append(f"假說標籤「{el.text}」與前一個 SVG 底框 rect 對不上")
+                    continue
+                tb = slide.shapes.add_textbox(
+                    Emu(int(round(rx * scale))), Emu(int(round(ry * scale))),
+                    Emu(int(round(rw * scale))), Emu(int(round(rh * scale))))
+                tf = tb.text_frame
+                tf.word_wrap = False
+                tf.auto_size = MSO_AUTO_SIZE.NONE
+                tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+                tf.margin_left = tf.margin_right = Emu(0)
+                tf.margin_top = tf.margin_bottom = Emu(0)
+                para = tf.paragraphs[0]
+                para.alignment = PP_ALIGN.CENTER
+                para.text = el.text or ""
+                if para.runs:
+                    set_font(para.runs[0], st["font_size_hypo"] * fpt)
+                hypo_added += 1
+
+    # ── 3. 變數方框（z 序在箭頭與標籤之上）────────────────────────────────────
+    boxes_added = 0
     for b in boxes:
         shp = slide.shapes.add_shape(
             MSO_SHAPE.RECTANGLE,
@@ -810,32 +1073,122 @@ def build_pptx(spec: dict, out_path: str, allow_partial: bool = False) -> None:
         shp.line.color.rgb = RGBColor(0, 0, 0)
         shp.line.width = Pt(1.5)
 
+        # 框內文字照 Box.svg() 的排法：不換行（框寬本來就依最寬一行算出）、左右內距＝box_pad_x、
+        # 單項置中、多項編號靠左；行距用固定值，標題列行距與第一項段前距由 SVG 基線反推
+        # （_PPT_EXACT_BASELINE），條列行距＝line_height。舊版開自動換行、條列一律靠左
+        # （只有第一段繼承了置中），在 PowerPoint 裡長的一行會被折成兩行。
         tf = shp.text_frame
-        tf.word_wrap = True
-        tf.paragraphs[0].text = b.label
-        set_font(tf.paragraphs[0].runs[0], st["font_size_header"] * 0.62)
-        numbered = len(b.items) > 1
+        tf.word_wrap = False
+        tf.auto_size = MSO_AUTO_SIZE.NONE
+        tf.vertical_anchor = MSO_ANCHOR.TOP
+        tf.margin_left = tf.margin_right = Emu(int(round(st["box_pad_x"] * scale)))
+        # PowerPoint 排版時行距與段前距都只認整數點（實測 16.74 pt 行距一律排成 17 pt，小數段前距
+        # 時進時捨，十幾行就累積數 pt）。所以兩者一律給整數點：條列行距取整數，每段的段前距（第一項
+        # 含標題列下方的留白，約 9 pt；之後多為 0 或 1 pt）依「累積到這一行，基線該在哪」逐段決定，
+        # 誤差不累積、每行都在 ±0.5 pt 內；
+        # 標題列的零頭放在上內距（內距以 EMU 計，不受影響）。以下單位皆為 pt。
+        tf.margin_bottom = Emu(0)
+        head_target = b.header_baseline() * fpt
+        head_lh = int(head_target / _PPT_EXACT_BASELINE)
+        top_inset = head_target - _PPT_EXACT_BASELINE * head_lh
+        tf.margin_top = Emu(int(round(top_inset * _EMU_PER_PT)))
+        head = tf.paragraphs[0]
+        head.text = b.label
+        head.alignment = PP_ALIGN.CENTER
+        head.line_spacing = Pt(head_lh)
+        set_font(head.runs[0], st["font_size_header"] * fpt)
+        item_lh = max(1, int(st["line_height"] * fpt))
+        line_top = top_inset + head_lh            # 下一行的行頂（不含段前距）
         for i, it in enumerate(b.items, 1):
             p = tf.add_paragraph()
-            p.text = (f"{i}. " if numbered else "") + it
-            set_font(p.runs[0], st["font_size_item"] * 0.62)
+            p.text = (f"{i}. " if b.numbered else "") + it
+            p.alignment = PP_ALIGN.LEFT if b.numbered else PP_ALIGN.CENTER
+            p.line_spacing = Pt(item_lh)
+            before = max(0, round(b.item_baseline(i) * fpt - line_top - _PPT_EXACT_BASELINE * item_lh))
+            p.space_before = Pt(before)
+            line_top += before + item_lh
+            set_font(p.runs[0], st["font_size_item"] * fpt)
+        boxes_added += 1
 
-    # sample_flow(prisma) 左側直式階段標籤（Identification／Screening／Included）：
-    # 這些不是 Box 也不是 conn 箭頭，走一般 SVG 掃描路徑會被略過，因此另外
-    # 用原生 textbox 補上，確保 SVG 與 PPTX 兩邊都看得到這三個標籤。
-    for lab in stage_labels_for_pptx:
+    def single_line_textbox(cx, cy, w, h, text, size_pt, name, rotation=0.0):
+        """中心 (cx, cy)、寬高 w×h（SVG 單位）的單行文字框：置中、內距 0、不換行。"""
         tb = slide.shapes.add_textbox(
-            Emu(int((lab["cx"] - 60) * scale)),
-            Emu(int((lab["cy"] - 14) * scale)),
-            Emu(int(120 * scale)),
-            Emu(int(28 * scale)),
-        )
-        tb.rotation = -90
+            Emu(int(round((cx - w / 2) * scale))), Emu(int(round((cy - h / 2) * scale))),
+            Emu(int(round(w * scale))), Emu(int(round(h * scale))))
+        tb.name = name
+        if rotation:
+            tb.rotation = rotation
         tf = tb.text_frame
         tf.word_wrap = False
-        tf.paragraphs[0].text = lab["text"]
-        if tf.paragraphs[0].runs:
-            set_font(tf.paragraphs[0].runs[0], st["font_size_header"] * 0.62)
+        tf.auto_size = MSO_AUTO_SIZE.NONE
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.margin_left = tf.margin_right = Emu(0)
+        tf.margin_top = tf.margin_bottom = Emu(0)
+        para = tf.paragraphs[0]
+        para.alignment = PP_ALIGN.CENTER
+        para.text = text
+        if para.runs:
+            set_font(para.runs[0], size_pt)
+        return tb
+
+    # 標題（規格 title）：讀回 SVG 的 class="title" 文字（x＝圖寬中點、y＝基線）。
+    # 文字框橫跨整張圖寬、文字置中，框中心放在基線上方 0.3em，使 PPTX 基線對上 SVG。
+    title_added = 0
+    for el in svg_titles:
+        size = float(el.get("font-size"))
+        tx, ty = float(el.get("x")), float(el.get("y"))
+        half = min(tx, fig_w - tx)
+        single_line_textbox(tx, ty - _BASELINE_EM * size, 2 * half, _LINE_BOX_EM * size,
+                            el.text or "", size * fpt, "title")
+        title_added += 1
+
+    # sample_flow(prisma) 左側直式階段標籤（Identification／Screening／Included）與其細直線：
+    # 兩者都不是 Box 也不是 conn 箭頭，走一般 SVG 掃描路徑會被略過，因此另外補上。
+    #   細直線：SVG 的裝飾 <line>（沒有 marker-end）→ 原生直線 p:cxnSp。刻意不用 custGeom、
+    #   不以 conn 命名、不加箭頭頭——count_elements.py 與測試以「conn 名稱／FREEFORM／
+    #   a:tailEnd」判定箭頭，裝飾線不得被算成箭頭。
+    #   文字：SVG 以 rotate(-90) 把字立起來、基線就在細直線上、字在線的左側；PPTX 文字框
+    #   轉 -90° 後框內「下方」朝右，所以框中心放在線左方 0.3em，基線才會落在線上（舊版框
+    #   中心直接放在線上，補上細直線後會像刪除線一樣穿過字）。
+    lines_added = 0
+    for lab in stage_labels:
+        lx, y0, y1 = lab["lx"], lab["y0"], lab["y1"]
+        ln = slide.shapes.add_connector(
+            MSO_CONNECTOR.STRAIGHT,
+            Emu(int(round(lx * scale))), Emu(int(round(y0 * scale))),
+            Emu(int(round(lx * scale))), Emu(int(round(y1 * scale))))
+        ln.name = f"stage_line {lab['text']}"
+        style = ln._element.find(qn("p:style"))  # 去掉佈景主題線條樣式（色彩／陰影），只留自訂黑線
+        if style is not None:
+            ln._element.remove(style)
+        ln.line.color.rgb = RGBColor(0, 0, 0)
+        ln.line.width = Emu(int(_STAGE_LINE_W * 9525))  # 與 svg2drawingml 同換算：1 px = 9525 EMU
+        lines_added += 1
+
+        size = st["font_size_header"]
+        single_line_textbox(
+            lab["cx"] - _BASELINE_EM * size, lab["cy"],
+            max(120.0, text_w(lab["text"], size) + 8), _LINE_BOX_EM * size,
+            lab["text"], size * fpt, f"stage_label {lab['text']}", rotation=-90)
+
+    # ── 4. 自我檢查（prs.save 之前；任一不符就不寫檔、exit 非 0、不印「成功」）──
+    n_exp = _expected_box_count(spec)
+    if boxes_added != n_exp:
+        problems.append(f"變數方框：規格應有 {n_exp} 個，實際加進 PPTX {boxes_added} 個")
+    if title_added != (1 if spec.get("title") else 0):
+        problems.append(f"標題：規格{'有' if spec.get('title') else '沒有'} title，PPTX 標題文字框 {title_added} 個")
+    if lines_added != svg_stage_lines:
+        problems.append(f"階段標籤細直線：SVG 有 {svg_stage_lines} 條，PPTX 有 {lines_added} 條")
+    if svg_ok:  # --allow-partial 只豁免「缺 svg2drawingml 導致沒箭頭」這一種情況的下面兩項
+        if conn_added != svg_conn:
+            problems.append(f"箭頭：SVG 有 {svg_conn} 條（class=conn），PPTX 只有 {conn_added} 條")
+        if hypo_added != svg_hypo:
+            problems.append(f"假說標籤：SVG 有 {svg_hypo} 個（class=hypo），PPTX 只有 {hypo_added} 個")
+    if problems:
+        _incomplete_exit(
+            [f"錯誤：版式 {tpl} 的 PPTX 內容不完整，已中止，未寫出任何檔案。"]
+            + [f"  {p}" for p in problems]
+        )
 
     prs.save(out_path)
 
@@ -928,8 +1281,9 @@ def main() -> int:
     if fmt == "pptx":
         build_pptx(spec, out, allow_partial=a.allow_partial)
     else:
+        svg_text = build_svg(spec)  # 先建完（含完整性自檢）才開檔：自檢不過就不留半成品
         with open(out, "w", encoding="utf-8") as f:
-            f.write(build_svg(spec))
+            f.write(svg_text)
 
     print(f"成功：已輸出 {out}（版式 {spec.get('template', 'mediation')}，格式 {fmt}）")
     if fmt == "svg":

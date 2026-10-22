@@ -25,6 +25,14 @@ TreeWalker 計算位移即可完成，約 20 行程式碼。
 （以文字節點位移而非 DOM 路徑作為錨點）確實啟發了本實作的方向。
 若日後需要支援任意 DOM 的標記，Rangy 仍是首選方案。
 
+## 構想借鑑（未複製程式碼）
+
+- 圖說辨識與版面分段的構想借鑑 [aaaddress1/vibe-reading](https://github.com/aaaddress1/vibe-reading)
+  （MIT，https://github.com/aaaddress1/vibe-reading，2026-10-22）。**未複製其程式碼**，
+  只採用圖說正規式的樣式（段落開頭為 Fig.／Figure／Table 等加編號與標點）。
+  逐頁記錄頁碼、跨頁段落接回、頁首頁尾剔除與圖說的斷句規則，均為本技能自行以純文字規則實作，
+  不使用任何版面分析模型。
+
 ## 相依套件
 
 | 元件 | 授權 | 用途 |
