@@ -31,7 +31,12 @@
 ### 四、抓公開網頁資料
 - `public-disclosure-scout`：新增「頁數多、要爬的時候」與「網站改版要大聲失敗」兩節，寫明爬蟲該守的規矩（遵守 robots.txt、限速、被擋就停、可續爬）。`global-opendata-scout`、`text-analytics-architect` 補上對應的提醒。
 
-另外，`NOTICE.md` 補上借鑑他人構想的致謝。
+### 五、說明文件
+- `README.md` 重寫：開頭先講這是什麼、適合誰、怎麼裝、先試哪一支，中英文內容對齊。技能總覽補上先前漏列的 `spatial-data-architect`、`journal-submission-scout`、`research-framework-figure`。舊版的更新內容只留在這份更新紀錄。
+- `docs/INSTALL.md`、`dist/README.md`：安裝步驟依 Claude 目前的介面重寫，說明哪些技能的腳本需要連網。更正一處錯誤：在 Claude Code 複製安裝時，呼叫技能不用加 `anthropic-skills:` 前綴。
+- `docs/USE_WITH_OTHER_AGENTS.md`：更新 Codex 官方文件的連結。
+- `CONTRIBUTING.md`：說明免金鑰的公開資料可以附撈取腳本，付費或需登入的資料不行。
+- `NOTICE.md`：補上借鑑他人構想的致謝；更新推薦工具 `claude-skill-citation-checker` 的授權狀態，上游已改採 MIT，本專案仍未收錄。
 
 ---
 

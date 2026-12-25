@@ -1,44 +1,58 @@
 # 安裝說明 / Installation
 
-Claude Skills 可掛在兩種環境。挑你用的那種即可。
+最後核對：2026-12-25，依 [Claude 官方說明](https://support.claude.com/en/articles/12512180-using-skills-in-claude)與 [Claude Code 文件](https://code.claude.com/docs/en/skills)。介面名稱可能再改，以官方文件為準。
 
-## A. claude.ai（網頁 / 桌面 / App）
+*Last checked on 2026-12-25 against the official Claude help page and Claude Code docs linked above. The English steps are in the [README](../README.md#install).*
 
-1. 於本 repo 首頁點 **Code → Download ZIP**，解壓縮。
-2. 開 [claude.ai](https://claude.ai) → 左下或設定選單 → **Customize → Skills**。
-3. 把 `skills/` 底下**你要的單一技能資料夾**（例如 `q1-journal-reviewer/`）壓成 zip，逐一上傳。
-4. 到 **Settings → Capabilities**，開啟 **Code execution / File creation**
-   （`management-figure`、`thesis-consistency-audit`、`check-citations` 等會跑腳本的技能需要）。
-5. 確認技能出現在清單且為開啟狀態。
+## A. claude.ai（網頁、桌面版）
+
+1. 到 [`dist/`](../dist/) 點你要的技能 `.zip`，在檔案頁面按下載。
+   不要用首頁的 **Code > Download ZIP**：那是整個專案（38 支），無法當成一支技能上傳。
+2. 開啟程式執行：
+   - 個人方案：**Settings > Capabilities**，開啟 **Code execution and file creation**（新版介面叫 **Create and edit files**）。
+   - Team、Enterprise：由管理者在 **Organization settings > Plugins & skills > Policy** 開啟。
+3. 點側邊欄的 **Plugins**，選 **Add > Upload plugin**，上傳 `.zip`。
+   側邊欄若還是 **Customize**，走 **Customize > Skills**，按 **+**，選 **Create skill > Upload a skill**。
+4. 確認技能出現在清單上。要裝多支就重複上傳。
+
+### 會連網的技能
+
+`literature-matrix-builder`、`journal-submission-scout`、`global-opendata-scout`、`public-disclosure-scout` 的腳本要連到 CrossRef、OpenAlex、World Bank 等網站。claude.ai 預設只放行安裝套件用的網站，這些腳本可能連不出去。可以到 **Settings > Capabilities** 調整 **Allow network egress**（Team 方案由管理者設定），或改在自己電腦上用 Claude Code。放寬連線會增加資料外流的風險，開啟前請先看官方說明。
 
 ## B. Claude Code
 
-技能放在 `~/.claude/skills/`（每個技能一個資料夾）。
+技能放在 `~/.claude/skills/`，一支技能一個資料夾：
 
 ```bash
 git clone https://github.com/Nero1688/claude-academic-skills.git
 mkdir -p ~/.claude/skills
-# 複製你要的技能（可多個）
+# 複製你要的技能，可以多支
 cp -r claude-academic-skills/skills/thesis-consistency-audit ~/.claude/skills/
-cp -r claude-academic-skills/skills/q1-journal-reviewer      ~/.claude/skills/
+cp -r claude-academic-skills/skills/research-method-selector ~/.claude/skills/
 ```
 
-部分技能有 Python 相依（如 `check-citations` 需要 `requests`）：
+不用重開，直接描述任務就會載入，也可以打 `/thesis-consistency-audit` 指定。沒出現時執行 `/reload-skills`。
+
+有些技能的說明會提到呼叫時加 `anthropic-skills:` 前綴。照上面的方式複製安裝時不用加。
+
+附腳本的技能需要 Python。用得到時再裝套件，常用的是：
 
 ```bash
-pip install requests python-docx matplotlib
+pip install requests openpyxl pypdf python-docx python-pptx matplotlib
 ```
 
-## 使用
+## 裝好之後先試一句
 
-安裝後**不需特殊指令**，自然描述任務即可，Claude 會偵測情境自動載入：
-
-- 「幫我對這份草稿做一致性稽核。」→ `thesis-consistency-audit`
-- 「用 Q1 期刊審查委員角度審這篇。」→ `q1-journal-reviewer`
-- 「把這個交互作用畫成出版級的圖。」→ `management-figure`
+| 你手上有什麼 | 可以這樣說 | 會用到的技能 |
+|---|---|---|
+| 論文初稿（.docx） | 投稿前幫我抓前後矛盾的地方 | `thesis-consistency-audit` |
+| 還沒有題目 | 我不知道要研究什麼 | `research-method-selector` |
+| 迴歸結果 | 把這個交互作用畫成圖 | `management-figure` |
 
 ## 疑難排解
 
-- **技能沒被觸發**：改用更貼近該技能「觸發詞」的說法（見 README 總覽表）。
-- **腳本執行失敗**：確認已開啟 Code execution，且已安裝相依套件。
-- **TEJ 相關技能**：需自備 TEJ 訂閱資料；本 repo 不含任何 TEJ 專屬資料檔。
+- **技能沒有載入**：直接點名，例如「用 thesis-consistency-audit 檢查這份初稿」。
+- **上傳失敗**：確認上傳的是 `dist/` 裡的單支 `.zip`，不是整個專案。
+- **腳本執行失敗**：確認已開啟程式執行，套件也裝了。
+- **腳本連不到網站**：見上面「會連網的技能」。
+- **TEJ 相關技能**：要自備 TEJ 訂閱資料，本專案不含 TEJ 的資料檔。

@@ -47,7 +47,7 @@
 ## 未收錄（但推薦）
 | 工具 | 狀態 | 說明 |
 |---|---|---|
-| check-citations | **未收錄本 repo** | 上游 `PHY041/claude-skill-citation-checker` **未附授權檔＝保留一切權利**，不可重製。請至原 repo 自行 clone 使用，與本包 `citation-verifier` 搭配。 |
+| check-citations | **未收錄本 repo** | 上游 `PHY041/claude-skill-citation-checker` 於 2026-12-03 加上 MIT 授權（先前未附授權，所以沒有收錄）。本 repo 目前仍未收錄其程式碼，請至原 repo 取用，與本包 `citation-verifier` 搭配。 |
 
 ## 圖例
 - **作者原創** = 採根目錄 [`LICENSE`](LICENSE)（MIT，僅涵蓋原創部分）
