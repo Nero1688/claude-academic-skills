@@ -4,14 +4,19 @@
 
 好消息:**這些技能的格式與 OpenAI Codex 的技能格式幾乎相同**,都是「一個資料夾 +
 根目錄 `SKILL.md`(YAML frontmatter 的 `name` / `description`)+ 選配 `scripts/`、
-`references/`、`assets/`」,連「用 `description` 做隱式觸發」的機制都一樣。所以本包技能
-**可直接裝到 Codex**,只是放到 Codex 的技能目錄、而非 Claude 的。無需轉檔。
+`references/`、`assets/`」。所以本包技能**可直接裝到 Codex**,放進 Codex 的技能目錄就好,
+無需轉檔。
+
+觸發方式不同:Claude 看 `description` 決定要不要載入,Codex 預設看技能名稱。Codex 沒有自動載入時,
+用 `$技能名稱` 指定。
 
 Good news: **the skill format here is essentially the same as OpenAI Codex's**: a folder
 with a root `SKILL.md` (YAML `name` / `description` frontmatter) plus optional `scripts/`,
-`references/`, `assets/`, and the same "match on `description`" implicit invocation. So these
-skills install on Codex directly. Put them into Codex's skills directory instead of Claude's.
-No conversion needed.
+`references/`, `assets/`. So these skills **install on Codex directly**: put them into Codex's
+skills directory. No conversion needed.
+
+Triggering differs: Claude decides from the `description`, while Codex goes by the skill's name by
+default. If Codex doesn't load a skill on its own, name it with `$skill-name`.
 
 ---
 
@@ -28,14 +33,14 @@ Codex 也用 `SKILL.md`(同 `name` / `description` frontmatter)。安裝:把整�
 
 | 範圍 | 路徑(依官方文件) |
 |---|---|
-| 個人跨專案 | `~/.agents/skills/<名稱>/` |
+| 個人跨專案 | `$HOME/.agents/skills/<名稱>/` |
 | 單一專案 | `<repo>/.agents/skills/<名稱>/` |
 
 步驟:
 1. 從本 repo 取 `skills/<名稱>/` 整個資料夾(或解壓 `dist/<名稱>.zip`)。
 2. 放進上表任一目錄。Codex 自動偵測;沒出現就重啟。
-3. Codex 預設會自動判斷要不要載入技能,也可以打 `$技能名稱` 指定。Codex CLI 預設主要看技能名稱,
-   自動載入可能不如 Claude 穩定,沒載入時請直接指定。
+3. 任務和技能名稱相符時,Codex 可能自動選用。沒載入時,在 Codex CLI 或 IDE 擴充輸入 `$` 點名技能,
+   或用 `/skills` 選。
 
 **跨代理的三個注意點:**
 1. **呼叫前綴**:部分技能內文寫「Claude Code 呼叫加 `anthropic-skills:` 前綴」。照本專案的

@@ -42,9 +42,9 @@
 
 這版沒有新增技能（一樣 38 支），是把既有技能補強：
 
-- **文獻矩陣**：修好 `literature-matrix-builder` 的 `add --force` 會清掉自填欄位、同作者同年的兩篇互相覆蓋的問題，**建議先更新再使用**。寫進論文的數字可以記頁碼與表格位置；篇數與獨立樣本數分開算；撤稿查核擴為四種通知。
+- **文獻矩陣**：修好 `literature-matrix-builder` 的兩個問題，**建議先更新再使用**。`add --force` 以前會清掉自填欄位，現在會保留；同作者同年的第二篇以前加不進去，用 `--force` 會蓋掉第一篇，現在兩篇並存。另外，寫進論文的數字可以記頁碼與表格位置；標好樣本群組後，獨立樣本數會和篇數分開算；撤稿查核擴為四種通知。
 - **樣本數與系統性回顧**：`thesis-consistency-audit` 新增樣本數橋接表，把 N 怎麼變少一步步交代清楚。`phd-researcher` 更正 PRISMA 2020 第 7 項的說明，並新增資料擷取表範本。
-- **寫作與引用**：兩支潤飾技能新增「問題段的兩個檢查」；引用查證加上撤稿這一項。
+- **寫作與引用**：兩支潤飾技能新增「問題段的兩個檢查」；`research-orchestrator` 的引用查證規則加上撤稿這一項。
 - **抓公開網頁資料**：`public-disclosure-scout` 新增多頁爬取的規矩，網站改版時會要求報錯停下。
 - **說明文件**：安裝步驟依 Claude 目前的介面重寫，技能總覽補上先前漏列的 3 支。
 
@@ -183,9 +183,9 @@ These skills help you check and organize. They cannot guarantee correct results.
 
 No new skills (still 38). Existing skills were improved:
 
-- **Literature matrix:** in `literature-matrix-builder`, `add --force` no longer wipes the columns you filled in, and two papers by the same author in the same year no longer overwrite each other. **Please update before using it.** Numbers you plan to cite can carry a page and table location, paper counts and independent-sample counts are kept separate, and retraction checks now cover four notice types.
+- **Literature matrix:** two problems in `literature-matrix-builder` are fixed. **Please update before using it.** `add --force` used to wipe the columns you had filled in; it now keeps them. A second paper by the same author in the same year used to be refused, and `--force` replaced the first one; both are now kept. In addition, numbers you plan to cite can carry a page and table location, independent samples are counted separately from papers once you label the sample groups, and retraction checks now cover four notice types.
 - **Sample sizes and systematic reviews:** `thesis-consistency-audit` adds a sample bridge table that accounts for each step from the raw export to the regression N. `phd-researcher` corrects its PRISMA 2020 item 7 guidance and adds a data-extraction template.
-- **Writing and citations:** both polishing skills add two checks on how the research problem is framed. Citation verification now includes a retraction check.
+- **Writing and citations:** both polishing skills add two checks on how the research problem is framed. The citation-checking rules in `research-orchestrator` now include retractions.
 - **Collecting public web data:** `public-disclosure-scout` adds rules for multi-page crawling, and for stopping with an error when a site's layout changes.
 - **Documentation:** the install steps were rewritten for Claude's current interface, and the overview now lists 3 skills it had left out.
 

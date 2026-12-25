@@ -920,7 +920,7 @@ def cmd_add(a) -> int:
         lib = load_lib(root)  # 拿到鎖之後重讀，才看得到別的程序剛寫入的那筆
         key = cite_key(msg)
         doi_new = norm_doi(msg.get("DOI") or "")
-        # 以 DOI 判斷是不是同一篇；只看引用代碼的話，同姓同年的兩篇會互相覆蓋
+        # 以 DOI 判斷是不是同一篇；只看引用代碼的話，同姓同年的第二篇會被擋下，加 --force 則蓋掉第一篇
         old = next((e for e in lib["entries"] if norm_doi(e.get("doi") or "") == doi_new), None) if doi_new else None
         if old and not a.force:
             print(f"提示：這篇已在文獻庫（{old['key']}），未重複加入（用 --force 可更新書目，已填內容會保留）。")

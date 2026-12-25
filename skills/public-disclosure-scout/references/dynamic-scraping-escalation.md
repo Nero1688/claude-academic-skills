@@ -61,7 +61,7 @@ Scrapling 這類整合型爬蟲框架的預設值會偽造瀏覽器指紋與標�
 2. **禮貌抓取**:請求間隔數秒、量小、離峰、不打爆站台。
 3. **🚫 禁用反偵測/隱身功能**:crawl4ai 等工具有 stealth mode / 反 bot 偵測 /
    代理輪換等功能——**學術研究一律不使用**。Scrapling 的 `StealthyFetcher`、`solve_cloudflare`、
-   `impersonate`、`stealthy_headers`、`ProxyRotator` 同屬此類,而且前兩項設定是它的預設值。繞過站方的 bot 偵測=規避其明示的
+   `impersonate`、`stealthy_headers`、`ProxyRotator` 同屬此類,其中 `impersonate` 與 `stealthy_headers` 是它一般請求器的預設值。繞過站方的 bot 偵測=規避其明示的
    使用意願,是研究倫理問題,也可能違法。抓不到就升級到「官方管道/申請/人工」,
    不是升級到「躲過偵測」。
 4. **驗證碼不繞過**:遇 CAPTCHA 表示站方要求人工,尊重之。
