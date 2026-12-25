@@ -4,6 +4,13 @@
 
 ---
 
+## v0.18.1 — 2026-12-25
+
+**這版只更正一支技能的授權標示，功能沒有變。**
+
+- `academic-pptx`（學術簡報）：`SKILL.md` 開頭的授權欄原本寫 `Proprietary. LICENSE.txt has complete terms`，資料夾裡卻沒有這個檔，也和同資料夾 README 寫的 MIT 對不上。查證上游專案 [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill)：上游的 `LICENSE` 與 README 都標 MIT，授權欄那一行是上游原本的寫法。這版把授權欄改成 MIT，補上上游的 `LICENSE` 原檔，並在 `ATTRIBUTION.md` 寫明上游、查證日期與依據。上游作者對那一行還沒有公開說明（上游 issue #6），日後若有不同說法會再更新。
+- `NOTICE.md` 與 README 的致謝補上這支技能的上游作者。
+
 ## v0.18.0 — 2026-12-25
 
 **這版沒有新增技能（一樣 38 支），是把既有技能補強。** 改動最多的是 `literature-matrix-builder`，另外新增兩份參考檔與一份範本。

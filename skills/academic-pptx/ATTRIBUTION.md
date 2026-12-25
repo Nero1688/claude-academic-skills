@@ -2,8 +2,49 @@
 
 本技能的 Step 0 引導流程、`references/academic-style-catalog.md` 的六種學術場合
 風格目錄、以及 `references/native-pptx-workflows.md` 的四個原生 PPTX 工作流文件，
-概念養分來自下列三個來源。所有文字與程式碼均為本技能自行撰寫，未直接複製任何
-外部 repo 的程式碼。
+概念養分來自下列三個來源。這些追加部分的文字與程式碼均為本專案自行撰寫，未直接
+複製這三個來源的程式碼。基礎技能則改作自上游專案，見下一節。
+
+## 原始技能（上游）與授權
+
+本技能改作自 [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill)。
+授權：MIT License，Copyright (c) 2026 Gabberflast。上游的授權全文原樣保留在本資料夾的
+`LICENSE`。
+
+查證方式（2026-12-25，以 GitHub API 直接查證，非轉引；以下時間皆為 UTC）：
+
+- `repos/Gabberflast/academic-pptx-skill/license` 回傳 SPDX 代碼 `MIT`，指向根目錄的
+  `LICENSE`（blob `cdef61bab184da8f8d1e114dfd2bdd1ede990ddb`，1068 位元組）。該檔由提交
+  `9f2b703`（2026-07-14，訊息「Create LICENSE」）加入，查證當下是上游的最新提交。
+- 上游 `README.md` 第 58 行寫「MIT — free to use, adapt, and share.」，該檔最後一次
+  修改在提交 `f77d3a0`（2026-03-02）。
+- 來源比對：本資料夾的 `README.md`（blob `0ae6648`）與 `content_guidelines.md`（blob
+  `b81a8de`），git blob 雜湊與上游提交 `9f2b703` 的同名檔相同。`SKILL.md` 與
+  `slide_patterns.md` 在本專案動手修改之前的版本，雜湊也與上游的同名檔相同（依序為
+  `0963891`、`61622ad`）。本專案納入本技能時上游還沒有 `LICENSE` 檔，當時的授權依據
+  只有 README 那一行。
+
+**frontmatter 授權行的更正**：上游 `SKILL.md` 第 4 行從第一次提交（`90ba1af`，
+2026-03-01）起就寫 `license: Proprietary. LICENSE.txt has complete terms`，之後沒有改過，
+而上游並沒有 `LICENSE.txt`。這一行和上游的 README、`LICENSE` 與 GitHub 授權端點都不
+一致。同一串字與 Anthropic 官方 pptx 技能（`anthropics/skills` 的 `skills/pptx/SKILL.md`）
+在提交 `ef74077`（2025-12-01）與 `4e6907a`（2026-02-04）兩個版本的 frontmatter 逐字相同。
+推測：上游作者沿用了官方技能的 frontmatter 而沒有改這一行。驗證方法：看上游 issue #6
+的作者回覆。該 issue 在 2026-09-21 由第三方開立，問的就是這個矛盾，到 2026-12-25 仍
+開啟、沒有任何回覆，所以作者對這一行的本意還沒有取得書面確認。本技能依上游的
+`LICENSE` 與 README，在 2026-12-25 把自己這一份的 frontmatter 改為
+`license: MIT. LICENSE has complete terms`，並補入上游的 `LICENSE` 原檔。上游日後若另有
+說明，以上游的說明為準，並重新檢視本節。
+
+**與上游的差異**（2026-12-25 對照上游提交 `9f2b703`）：
+
+| 檔案 | 狀態 |
+|---|---|
+| `README.md`、`content_guidelines.md` | 與上游相同，未修改。README 是上游原文，文中提到的 PDF 與下載方式不適用於本 repo |
+| `SKILL.md`、`slide_patterns.md` | 以上游為底，本專案有修改 |
+| `LICENSE` | 上游原檔，2026-12-25 補入 |
+| `Academic_Presentation_Best_Practices_DH_built_with_Claude_2_2026.pdf` | 上游原附，本資料夾不收錄 |
+| `references/`、`scripts/`、`ATTRIBUTION.md` | 本專案新增 |
 
 ## 借用的設計模式（非程式碼）
 

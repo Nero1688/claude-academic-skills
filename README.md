@@ -147,6 +147,7 @@ cp -r claude-academic-skills/skills/thesis-consistency-audit ~/.claude/skills/
 
 - **Zara Zhang**：`academic-slides`（MIT）
 - **Yuan Yizhe（Yuan1z0825）**：`nature-skills`，`management-figure` 的繪圖基礎（MIT）
+- **Gabberflast**：`academic-pptx-skill`，`academic-pptx` 的基礎（MIT）
 - **Cheng-I Wu（Imbad0202）**：`academic-research-skills`，`phd-researcher` 的系統性回顧與後設分析模組（CC BY-NC 4.0）
 - **qqfly1to19**：`awesome_proofreading_auto`，`thesis-consistency-audit` 的稽核框架（CC BY-NC-SA 4.0）
 - `academic-pptx` 的內容準則參考 Barbara Minto《Pyramid Principle》與 Naegle (2021, *PLOS Comput Biol*)
@@ -288,6 +289,7 @@ This is a collection, and each skill folder states its own license. The full map
 
 - **Zara Zhang**: `academic-slides` (MIT)
 - **Yuan Yizhe (Yuan1z0825)**: `nature-skills`, the plotting base of `management-figure` (MIT)
+- **Gabberflast**: `academic-pptx-skill`, the base of `academic-pptx` (MIT)
 - **Cheng-I Wu (Imbad0202)**: `academic-research-skills`, the systematic-review and meta-analysis module of `phd-researcher` (CC BY-NC 4.0)
 - **qqfly1to19**: `awesome_proofreading_auto`, the audit framework behind `thesis-consistency-audit` (CC BY-NC-SA 4.0)
 - The content guidelines in `academic-pptx` draw on Barbara Minto's *Pyramid Principle* and Naegle (2021, *PLOS Comput Biol*)
