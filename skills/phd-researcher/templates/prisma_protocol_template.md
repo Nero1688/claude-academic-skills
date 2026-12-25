@@ -110,6 +110,8 @@ Research Question: [State the review question in a single sentence]
 | [e.g., Scopus] | scopus.com | Multidisciplinary | Large abstract database |
 | [e.g., ERIC] | eric.ed.gov | Education | Core database for education research |
 | [e.g., PsycINFO] | apa.org/pubs/databases/psycinfo | Psychology | Behavioral science coverage |
+| [e.g., ABI/INFORM or Business Source Complete] | [vendor platform; confirm your library's subscription] | Business and management | Core coverage for management research |
+| [e.g., Airiti Library and Taiwan journal article indexes] | airitilibrary.com | Chinese-language (Taiwan) literature | Chinese-language studies not indexed in international databases |
 | [Grey literature] | [specify sources] | — | Reduce publication bias |
 | [Trial registries] | clinicaltrials.gov, WHO ICTRP | — | Identify unpublished studies |
 
@@ -155,7 +157,7 @@ Pilot: [Describe pilot testing of screening criteria, e.g., "Two reviewers will 
 #### Data Collection Process
 
 1. **Data extraction form**: [Describe or attach the form. Pilot test with 3-5 studies]
-2. **Extractors**: [Number, independence, process for resolving discrepancies]
+2. **Extractors**: [Number, independence, process for resolving discrepancies; state which values will be extracted twice, see `templates/data_extraction_template.md`]
 3. **Missing data**: [How missing or unclear data will be handled, e.g., contact authors]
 
 ### Data Items
@@ -233,7 +235,7 @@ Pilot: [Describe pilot testing of screening criteria, e.g., "Two reviewers will 
 
 ### Appendix B: Data Extraction Form
 
-[Include or reference the data extraction form]
+[Include or reference the data extraction form; a ready-made one is in `templates/data_extraction_template.md`]
 
 ### Appendix C: PRISMA-P Checklist
 

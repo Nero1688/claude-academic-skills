@@ -104,6 +104,7 @@ python scripts/pdf_to_paper.py paper.pdf -o paper.json --title "論文標題"
 - 〔翻譯中標為語意不明確的段落，請對照原文第 N 頁確認；N 依該段的 page 欄填寫。
   page 欄缺漏或為 null 時改寫段落編號 ¶i，並說明這份資料沒有頁碼〕
 - page 是 PDF 的頁序，不是紙本印刷頁碼，兩者可能差好幾頁；使用者翻紙本時要先說明
+- 貼進文獻矩陣前，先換成印刷頁碼，或註明這是 PDF 頁序
 ```
 
 ## Constraints（誠實防線）

@@ -33,3 +33,19 @@
   「台灣稿件在頂刊的敘事落差→對策」一節的三個台灣商管稿投頂刊常見敘事落差
   (貢獻被讀成情境複製、先講台灣再講理論、缺口句是「沒人做過」而非「理論解釋不了」)
   為本技能作者依商管稿件投稿經驗的原創歸納,sepia 未涉及此議題。
+
+
+## 概念來源：McEnerney 寫作演講（2026-11-09 新增）
+
+`references/narrative-architecture-check.md`「問題段的兩個檢查」一節的概念來源：
+
+- UChicago Social Sciences. (2014, June 26). *Leadership lab: The craft of writing effectively*
+  [Video]. YouTube. https://www.youtube.com/watch?v=vtIzMaLkCaM 。講者 Larry McEnerney，
+  影片說明寫明其為芝加哥大學寫作計畫主任。標題、頻道、上傳日期（2014-06-26）、
+  長度（4,911 秒）與講者身分於 2026-11-09 以 YouTube oEmbed 與影片頁中繼資料實查。
+- 借用的是三個概念：寫作的價值在改變讀者的想法、以不穩定的語言建立問題並說明代價、
+  學會讀者社群的用語。概念依據為 Threads 使用者 @lulumif1sh 的介紹串文所摘錄的演講
+  原句，以及影片畫面板書中的 Instability 與 Cost/Benefit；**未逐段核對 82 分鐘影片全文**。
+- 未借用：演講與其講義的任何文字。「把代價那一句刪掉看有沒有損失」的檢查法、
+  「沒拿到實際摘要就不做社群用語比對」的限制、客戶集中度與研發投資的示意句，
+  皆為本技能以自己的話寫成。

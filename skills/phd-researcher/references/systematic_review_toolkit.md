@@ -17,7 +17,7 @@ The Cochrane Handbook for Systematic Reviews of Interventions (v6.4, 2023) is th
 | Planning | Ch 1-3 | Protocol registration, clear objectives, PICOS |
 | Searching | Ch 4 | Comprehensive search (≥ 2 databases), documented strategy |
 | Selecting | Ch 4 | Independent dual screening, predefined criteria |
-| Data extraction | Ch 5 | Standardized forms, pilot testing, dual extraction |
+| Data extraction | Ch 5 | Standardized forms, pilot testing, dual extraction (see templates/data_extraction_template.md for what must be extracted twice) |
 | Risk of bias | Ch 8 (RoB 2), Ch 25 (ROBINS-I) | Domain-based assessment, signaling questions |
 | Synthesis | Ch 10-12 | Appropriate statistical methods, heterogeneity assessment |
 | GRADE | Ch 14 | Certainty of evidence for each outcome |
@@ -27,7 +27,7 @@ The Cochrane Handbook for Systematic Reviews of Interventions (v6.4, 2023) is th
 
 1. **A priori protocol**: Register the protocol before conducting the review (PROSPERO, OSF)
 2. **Comprehensive searching**: Search multiple databases; do not rely on a single source
-3. **Dual independent processes**: Two reviewers for screening, extraction, and risk of bias (at minimum for a subset)
+3. **Dual independent processes**: Two reviewers for screening, extraction, and risk of bias (all values entering a pooled estimate; at least 20% of other fields, a threshold set by this skill, not a Cochrane requirement)
 4. **Pre-specified methods**: Analysis plan defined before seeing results
 5. **Transparent reporting**: Document everything; another team should be able to replicate the review
 
@@ -58,7 +58,7 @@ The Cochrane Handbook for Systematic Reviews of Interventions (v6.4, 2023) is th
 |---|------|---------|
 | 5 | **Eligibility criteria** | Specify inclusion and exclusion criteria (PICOS components, date range, language, publication status) |
 | 6 | **Information sources** | Describe all information sources searched (databases, registers, websites, organizations, reference lists) with dates |
-| 7 | **Search strategy** | Present the complete search strategy for at least one database, including any filters and limits |
+| 7 | **Search strategy** | Present the full search strategies for all databases, registers and websites, including any filters and limits used (PRISMA 2020; the 2009 version only asked for one database) |
 | 8 | **Selection process** | State methods for deciding which studies met eligibility criteria (number of reviewers, consensus process) |
 | 9 | **Data collection process** | Describe methods for extracting data (number of reviewers, whether independently, any processes for obtaining/confirming data from investigators) |
 | 10 | **Data items** | List and define all outcome variables and other variables extracted |

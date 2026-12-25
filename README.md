@@ -2,7 +2,7 @@
 
 **🌐 Language / 語言：[繁體中文](#繁體中文) · [English](#english)**
 
-**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.17.0 · 2026-10-22（論文閱讀每段帶頁碼、論文稽核加主張帳本、研究缺口四關、引用文獻查核規則、架構圖 PPTX 修正）
+**📋 更新紀錄 / Changelog：[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — 最新：v0.18.0 · 2026-12-25（文獻矩陣修正與數字出處、樣本數橋接表、PRISMA 2020 說明更正、問題段檢查）
 
 <p align="left">
   <img alt="skills" src="https://img.shields.io/badge/skills-38-blue">
@@ -43,6 +43,15 @@
 如果這裡有哪支技能幫你擋掉一個幻覺引用、省下一下午的洗資料、或讓 reviewer 2 沒那麼可怕——按顆 ⭐ 就是學術版的「被引用」：下一個需要的研究者靠它找到這裡。不用送審、不用 revise & resubmit。**就當它是開源研究工具版的「按讚、訂閱、開小鈴鐺」。** 🔔
 
 > ⚠️ 本專案與 Anthropic **無官方關聯**。部分技能需搭配外部工具或**付費資料庫（如 TEJ）**才能發揮完整功能。
+
+### 🆕 最新更新（v0.18.0 · 2026-12）
+
+這版沒有新增技能（一樣 38 支），是把既有技能補強：
+
+- **文獻矩陣**：`literature-matrix-builder` 修好 `add --force` 會清掉自填欄位、同作者同年的兩篇互相覆蓋的問題（建議先更新再用）；寫進論文的數字可以記頁碼與表格位置，引句只由程式從 PDF 取回；篇數與獨立樣本數分開算；撤稿查核擴為四種通知。
+- **樣本數與系統性回顧**：`thesis-consistency-audit` 新增樣本數橋接表，把 N 怎麼變少一步步交代清楚；`phd-researcher` 修正 PRISMA 2020 第 7 項的說明，並新增資料擷取表範本。
+- **寫作與引用**：兩支潤飾技能新增「問題段的兩個檢查」；引用查證加上撤稿這一項。
+- **抓公開網頁資料**：`public-disclosure-scout` 新增多頁爬取的規矩，網站改版時要報錯停下，不要自動改抓。
 
 ### 🆕 最新更新（v0.17.0 · 2026-10）
 
@@ -188,6 +197,15 @@ A bundle of **Claude Skills** covering the full research workflow. Once installe
 If a skill here caught a hallucinated citation, saved you an afternoon of data-wrangling, or made Reviewer 2 a little less terrifying — a ⭐ is the academic equivalent of a citation: it's how the next researcher finds this. No peer review, no revise-and-resubmit required. **Think of it as the "like, subscribe, and hit the bell" of open-source research tools.** 🔔
 
 > ⚠️ **Not affiliated with Anthropic.** Some skills require external tools or a **paid database (e.g., TEJ)** for full functionality.
+
+### 🆕 What's new (v0.18.0 · 2026-12)
+
+No new skills (still 38) — existing skills got stronger:
+
+- **Literature matrix**: `literature-matrix-builder` no longer wipes the columns you filled in when you run `add --force`, and two papers by the same author in the same year no longer overwrite each other (please update before using `--force`). Numbers you plan to cite can carry a page and table location, with quotes pulled from the PDF by the script only; paper counts and independent-sample counts are kept separate; retraction checks now cover four notice types.
+- **Sample sizes and systematic reviews**: `thesis-consistency-audit` adds a sample bridge table that accounts for every step from raw export to regression N; `phd-researcher` corrects its PRISMA 2020 item 7 guidance and adds a data-extraction template.
+- **Writing and citations**: both polishing skills add two checks on how the research problem is framed; citation verification now includes a retraction check.
+- **Collecting public web data**: `public-disclosure-scout` adds rules for multi-page crawling, and for stopping with an error when a site's layout changes.
 
 ### 🆕 What's new (v0.17.0 · 2026-10)
 

@@ -273,7 +273,7 @@ For users who will implement the meta-analysis:
 
 ### 3. Studies Report Only p-values (No Effect Sizes)
 - Convert p-value + sample size to approximate effect size (see Borenstein et al., 2009)
-- Flag these conversions in the data extraction table
+- Flag these conversions in the data extraction table (record it in the derivation column of templates/data_extraction_template.md)
 - Conduct sensitivity analysis excluding approximated effect sizes
 
 ### 4. Mixed Study Designs (RCTs + Observational)

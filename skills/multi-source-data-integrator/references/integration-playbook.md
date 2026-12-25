@@ -75,6 +75,8 @@ print(f"TEJ 原始 {len(tej)} → 內連結 {len(merged)} → 損耗 {len(tej)-l
 # 選擇偏誤:掉的 vs 留的 規模/產業分布比較
 ```
 
+損耗要逐步交代、對不上的餘額要留名字時，用 `thesis-consistency-audit/references/sample-bridge.md` 第一節的橋接表；兩源同一數字不同時，先照該檔第三節寫六欄。
+
 ## 5. 出廠檢查清單(交下一棒建模前)
 
 - [ ] 對接對照表已建、高風險配對人工複核

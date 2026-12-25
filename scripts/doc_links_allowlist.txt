@@ -63,3 +63,5 @@ cos.io
 creativecommons.org
 typesafe.ai        # Jev 官方站（screening-cascade 說明為何不接）
 jevai.org          # Jev 社群站（同上，標非官方）
+youtube.com        # 寫作演講影片的 APA 引用網址（narrative-architecture-check.md 依據清單）
+threads.com        # 借設計來源串文的出處網址（literature-matrix-builder ATTRIBUTION.md）

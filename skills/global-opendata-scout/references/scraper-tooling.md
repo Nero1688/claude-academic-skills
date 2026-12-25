@@ -117,6 +117,9 @@
 | 回 200 但結果是空的、或回 HTML 頁 | 先走 `free-api-vetting.md` 第四節區辨，不要直接寫「查無」 |
 | 混台灣與他國資料，要連 .gov.tw | 沿用 `_gov_tls.py` 慣例，不用 `verify=False` |
 | 站方明示禁止自動抓取／有 CAPTCHA | 停止自動化，改官方申請管道或人工 |
+| 頁面多，要順著連結或 sitemap 爬 | 用遵守 robots.txt、限速、轉址逐跳檢查、被擋就停、可續爬的爬蟲；行為規格見 `public-disclosure-scout` 的 `dynamic-scraping-escalation.md`「頁數多、要爬的時候」 |
+| 想用 Scrapling 之類的整合型爬蟲框架 | 預設值會偽造瀏覽器指紋與標頭、不遵守 robots.txt，要逐項改掉才能用；有企業防毒的電腦不要安裝其抓取元件 |
+
 
 ## 七、接回主流程
 

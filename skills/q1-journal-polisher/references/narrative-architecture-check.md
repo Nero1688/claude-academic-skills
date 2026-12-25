@@ -9,7 +9,7 @@
 不是一堆各自正確的句子拼在一起。這是比詞彙、比單段論證更上位的一層，
 所以叫 Layer 0：**先看骨架撐不撐得住，再談句子漂不漂亮**。
 
-依據（僅用以下三篇，不確定的不引）：
+依據（僅用以下四項，不確定的不引）：
 - Grant, A. M., & Pollock, T. G. (2011). Publishing in AMJ—Part 3: Setting the
   hook. *Academy of Management Journal*, 54(5), 873–879. ——「hook」與「理論缺口
   優於實證缺口」的概念來源。
@@ -17,6 +17,10 @@
   故事（story），不是研究過程的流水帳（chronology）。
 - Sword, H. (2012). *Stylish Academic Writing*. Harvard University Press. ——
   清晰與敘事流動的一般原則。
+- UChicago Social Sciences. (2014, June 26). *Leadership lab: The craft of writing
+  effectively* [Video]. YouTube. https://www.youtube.com/watch?v=vtIzMaLkCaM ——
+  講者 Larry McEnerney（芝加哥大學寫作計畫主任）。「寫作的價值在改變讀者的想法」
+  「用不穩定的語言建立問題」「讀者社群的用語」三個概念的來源，見「問題段的兩個檢查」。
 
 **訊號不是判決；目的是讓審稿人讀得清楚地看到你的論證線，不是規避 AI 偵測。**
 以下每一項都只是「指出在哪裡、缺什麼」，不代替作者決定理論怎麼框、貢獻是什麼——
@@ -43,6 +47,45 @@
    的讀者也該在乎」？沒有這段，貢獻就只對同一個小圈子的人有意義。
 
 五元素若有指不出段落的，**只標示位置缺口，不代寫**——理論怎麼框是作者的判斷。
+
+---
+
+## 問題段的兩個檢查：讀者為什麼要在乎
+
+導論五元素看的是問題段「有沒有」，這一節看的是它「有沒有力」。McEnerney 的論點是：
+寫作的價值不在把作者的想法傳給讀者，而在改變讀者原本的想法；讀者只會為了一個
+影響到自己的問題讀下去。
+
+1. **不穩定，加上代價**：問題段要同時交代三件事，少一件就是缺口。
+   - 讀者社群目前相信或假設什麼（穩定的部分）；
+   - 哪裡不穩定：結果不一致、出現反常、理論互相矛盾、現有解釋說不通。英文常見的訊號詞
+     是 *however*、*but*、*inconsistent*、*anomaly*、*puzzle*，但這些詞只是訊號：
+     用了詞、卻說不出到底哪裡衝突，不算通過；
+   - **代價**：這個不穩定不處理，讀者會付出什麼——理論的預測會錯在哪裡、實證研究會把
+     什麼估錯、管理實務或政策會做錯什麼判斷。
+
+   檢查法：把寫代價的那一句刪掉，問題段讀起來沒有損失，代表代價還沒寫出來。
+   - 弱（只有缺口，沒有不穩定也沒有代價）：*Little is known about how customer concentration
+     affects suppliers' R&D investment.*
+   - 較強（示意句，不是真實文獻結論）：*The bargaining-power view predicts that major customers
+     squeeze suppliers' R&D, whereas the relationship-specific investment view predicts the
+     opposite. Until we know which mechanism dominates when sales depend on a single customer,
+     investors cannot tell whether customer concentration should be read as a risk or as a
+     stable partnership.*
+
+   這一項和本檔「台灣稿件在頂刊的敘事落差」第 3 點的缺口句互補：缺口句回答「哪裡還
+   不知道」，代價句回答「不知道會怎樣」。
+
+2. **讀者社群的用語**：問題段要接上目標期刊讀者正在進行的那場學術對話，而不是照作者
+   自己的研究流程鋪陳。
+   - 作法：取目標期刊近兩三年 10 到 15 篇相關論文的摘要（使用者提供，或從
+     `literature-matrix-builder` 的文獻庫取），標出它們建立問題時用的理論對話名稱與價值
+     用語，再比對稿件的問題段有沒有接上同一場對話。
+   - 沒有拿到實際的摘要就不做這一項，**不憑印象列出某期刊「愛用的詞」**。
+   - 常見落差：導論照研究流程寫（先介紹資料、再說做了什麼分析），這是寫來幫自己想清楚的
+     順序；讀者要的是問題的順序。
+
+兩項都**只能指出、不能代寫**：問題怎麼框、代價寫什麼，是作者的學術判斷。
 
 ---
 
@@ -88,15 +131,15 @@
 
 ## 使用方式與分級
 
-- **只能指出、不能代寫**：五元素找不到段落、貢獻句偏弱、缺口句是實證式——
-  這些都涉及作者對理論的框定方式，代寫等於替作者決定研究主張，違反本 skill
-  的誠實防線。
+- **只能指出、不能代寫**：五元素找不到段落、問題段缺不穩定或缺代價、沒接上讀者社群的
+  對話、貢獻句偏弱、缺口句是實證式——這些都涉及作者對理論的框定方式，代寫等於替作者
+  決定研究主張，違反本 skill 的誠實防線。
 - **可代改**：節與節之間缺承接句，可由本 skill 草擬承接句供作者確認、
   併入 before/after 表。
-- 若導論五元素、節間承接、首尾呼應皆無明顯問題，寫「敘事架構未見明顯弱點」，
-  不要為了填表硬找缺口。
+- 若導論五元素、問題段兩項、節間承接、首尾呼應皆無明顯問題，寫「敘事架構未見明顯
+  弱點」，不要為了填表硬找缺口。
 
 執行順序：本檔（Layer 0，敘事架構）在 SKILL.md 階段一（致命傷掃描）之前跑，
 先看骨架撐不撐得住，再進入逐句潤飾；詞彙層與論證力度層照舊在階段二至五執行。
 
-last_verified: 2026-09-20
+last_verified: 2026-11-09

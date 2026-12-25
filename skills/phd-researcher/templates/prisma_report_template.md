@@ -97,9 +97,22 @@ Example: "The Effect of [Intervention] on [Outcome] in [Population]: A Systemati
 
 ### 2.3 Search Strategy [PRISMA Item 7]
 
-[Present the complete search strategy for at least one database. Include all search terms, Boolean operators, and any filters applied.]
+[PRISMA 2020 requires the full search strategy for **every** database, register and website searched, not just one (the 2009 version asked for one database). Put a summary here and the complete strategies in Appendix A. Keep one row per database and per search run.]
 
-**[Database Name] Search Strategy**:
+| ID | Database and platform | Date searched | Fields searched | Full search string (paste verbatim from the search history; do not retype) | Filters and limits | Records | Export file | Manual exclusions and reasons |
+|----|----------------------|---------------|-----------------|-----------------------------------------------------------------------------|--------------------|--------:|-------------|-------------------------------|
+| S1 | [e.g., Web of Science (SSCI)] | [YYYY-MM-DD] | [e.g., Topic] | | [year, language, document type] | | [S1_wos_YYYYMMDD.ris] | |
+| S2 | [e.g., Scopus] | | [title, abstract, keywords] | | | | | |
+| S3 | [e.g., ABI/INFORM or Business Source Complete] | | | | | | | |
+| S4 | [e.g., Taiwan journal indexes, Airiti Library for Chinese-language studies] | | | | | | | |
+
+- Copy each string from the database's search history; syntax differs by database, so record each one separately.
+- A re-run of the same database is a new row. Do not overwrite the earlier row: record counts change as the database is updated, so each date is paired with its count.
+- Keep the exported file untouched. Save de-duplicated and screened versions as new files.
+- The record counts in this table must sum to "records identified from databases" in the flow diagram.
+- If a database could not be searched (no access, service down), still list it with "not searched" and the reason. Do not omit it.
+
+**[Database Name] Search Strategy** (example of the string format for Appendix A):
 ```
 #1 [search block 1 - Population terms]
 #2 [search block 2 - Intervention terms]
@@ -107,8 +120,6 @@ Example: "The Effect of [Intervention] on [Outcome] in [Population]: A Systemati
 #4 #1 AND #2 AND #3
 #5 #4 with filters: [date, language, document type]
 ```
-
-[Search strategies for other databases are available in Appendix A.]
 
 ### 2.4 Selection Process [PRISMA Item 8]
 
@@ -126,6 +137,7 @@ Example: "The Effect of [Intervention] on [Outcome] in [Population]: A Systemati
 - Number of extractors and independence
 - Process for resolving discrepancies
 - How missing data were handled (e.g., contacted authors)
+- What was extracted twice and how agreement was reported (see `templates/data_extraction_template.md`)
 
 ### 2.6 Data Items [PRISMA Item 10]
 
@@ -383,7 +395,7 @@ L = Low risk, S = Some concerns, H = High risk
 ### 5.4 Availability of Data and Materials [PRISMA Item 27]
 
 [Report availability of:]
-- [ ] Data extraction forms
+- [ ] Data extraction forms (see `templates/data_extraction_template.md`)
 - [ ] Extracted data from included studies
 - [ ] Analysis code
 - [ ] List of excluded studies with reasons
